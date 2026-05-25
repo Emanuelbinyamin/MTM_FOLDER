@@ -23,8 +23,8 @@ Tell us a bit about yourselves!
 	- Desirable grade in Matam:
 	- which TA's song you liked the most:
 
-	- Second student's name:
-	- Favorite singer:
-	- Favorite song:
-	- Desirable grade in Matam:
-	- which TA's song you liked the most: 
+	- Second student's name: Ori Tamsis
+	- Favorite singer: A$AP Rocky
+	- Favorite song: https://www.youtube.com/watch?v=Wm8SicWsKMI (For Kareem)
+	- Desirable grade in Matam: 100
+	- which TA's song you liked the most: Regev - Numb - Linkin Park

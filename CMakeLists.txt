@@ -10,4 +10,5 @@ add_executable(MatamHW1
         Transaction.cpp
         Transaction.h
         Utilities.cpp
-        Utilities.h)
+        Utilities.h
+        BlockChain.cpp)

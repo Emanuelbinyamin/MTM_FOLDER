@@ -1,5 +1,4 @@
 #include "Transaction.h"
-
 #include "Utilities.h"
 
 

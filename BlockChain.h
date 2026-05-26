@@ -15,11 +15,27 @@ typedef unsigned int (*updateFunction)(unsigned int);
 
 /**
 *
+ * Block - Defining each block in the BlockChain
+ *
+*/
+struct Block {
+    Transaction *transaction;
+    string timestamp;
+    Block *next;
+};
+
+/**
+ * @return newly initialized Block Object
+*/
+Block* BlockInit(Transaction* transaction, const string &time);
+
+/**
+*
  * BlockChain - Defining the new BlockChain Type
  *
 */
 struct BlockChain {
-    // TODO: Implement 
+    Block *head;
 };
 
 /**
@@ -30,7 +46,7 @@ BlockChain BlockChainInit();
 /**
  * BlockChainDestory - Destroys an existing BlockChain and deallocates all of its memory, after calling this method, blockChain can't be used/accessed again.
 */
-void BlockChainDestroy(BlockChain& blockChain);
+void BlockChainDestroy(BlockChain &blockChain);
 
 
 /**
@@ -40,7 +56,7 @@ void BlockChainDestroy(BlockChain& blockChain);
  *
  * @return Number of Blocks in the BlockChain
 */
-int BlockChainGetSize(const BlockChain& blockChain);
+int BlockChainGetSize(const BlockChain &blockChain);
 
 
 /**
@@ -51,7 +67,7 @@ int BlockChainGetSize(const BlockChain& blockChain);
  *
  * @return Balance of the person
 */
-int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name);
+int BlockChainPersonalBalance(const BlockChain &blockChain, const string &name);
 
 
 /**
@@ -64,11 +80,11 @@ int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name);
  * @param timestamp String that holds the time the transaction was made
 */
 void BlockChainAppendTransaction(
-        BlockChain& blockChain,
-        unsigned int value,
-        const string& sender,
-        const string& receiver,
-        const string& timestamp
+    BlockChain &blockChain,
+    unsigned int value,
+    const string &sender,
+    const string &receiver,
+    const string &timestamp
 );
 
 
@@ -80,9 +96,9 @@ void BlockChainAppendTransaction(
  * @param timestamp String that holds the time the transaction was made
 */
 void BlockChainAppendTransaction(
-        BlockChain& blockChain,
-        const Transaction& transaction,
-        const string& timestamp
+    BlockChain &blockChain,
+    const Transaction &transaction,
+    const string &timestamp
 );
 
 
@@ -94,7 +110,7 @@ void BlockChainAppendTransaction(
  * @return BlockChain created from the file
  *
 */
-BlockChain BlockChainLoad(ifstream& file);
+BlockChain BlockChainLoad(ifstream &file);
 
 
 /**
@@ -113,8 +129,7 @@ BlockChain BlockChainLoad(ifstream& file);
  * @param file File to print to
  *
 */
-void BlockChainDump(const BlockChain& blockChain, ofstream& file);
-
+void BlockChainDump(const BlockChain &blockChain, ofstream &file);
 
 
 /**
@@ -130,7 +145,7 @@ void BlockChainDump(const BlockChain& blockChain, ofstream& file);
  * @param file File to print to
  *
 */
-void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file);
+void BlockChainDumpHashed(const BlockChain &blockChain, ofstream &file);
 
 
 /**
@@ -147,7 +162,7 @@ void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file);
  *
  * @return true if the file is valid, false otherwise
 */
-bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file);
+bool BlockChainVerifyFile(const BlockChain &blockChain, std::ifstream &file);
 
 
 /**
@@ -156,7 +171,7 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file);
  *
  * @param blockChain BlockChain to compress
 */
-void BlockChainCompress(BlockChain& blockChain);
+void BlockChainCompress(BlockChain &blockChain);
 
 
 /**
@@ -165,4 +180,4 @@ void BlockChainCompress(BlockChain& blockChain);
  * @param blockChain BlockChain to update
  * @param function a pointer to a transform function
 */
-void BlockChainTransform(BlockChain& blockChain, updateFunction function);
+void BlockChainTransform(BlockChain &blockChain, updateFunction function);

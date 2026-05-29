@@ -164,7 +164,6 @@ void BlockChainCompress(BlockChain &blockChain) {
             sum += tempTransaction->value;
             Block *deleteTemp = temp;
             temp = temp->next;
-            curr->timestamp = deleteTemp->timestamp;
             deleteTemp->next = nullptr;
             delete deleteTemp->transaction;
             delete deleteTemp;

@@ -1,6 +1,5 @@
 #include "BlockChain.h"
 
-#include <iostream>
 
 Block* BlockInit(Transaction* transaction, const string &time) {
     Block* block = new Block;

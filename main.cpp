@@ -30,6 +30,7 @@ int main(int argc, char **argv) {
         }
     } else {
         BlockChainDestroy(blockChain);
+        std::cout << getErrorMessage() << std::endl;
         return 1;
     }
     BlockChainDestroy(blockChain);

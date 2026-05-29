@@ -119,7 +119,11 @@ void BlockChainDumpHashed(const BlockChain &blockChain, ofstream &file) {
     Block *curr = blockChain.head;
     while (curr != nullptr) {
         Transaction *currTransaction = curr->transaction;
-        file << TransactionHashedMessage(*currTransaction) << std::endl;
+        if (curr->next == nullptr) {
+            file << TransactionHashedMessage(*currTransaction);
+        } else {
+            file << TransactionHashedMessage(*currTransaction) << std::endl;
+        }
         curr = curr->next;
     }
 }

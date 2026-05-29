@@ -5,7 +5,7 @@
 
 int main(int argc, char **argv) {
     if (argc != 4) {
-        getErrorMessage();
+        std::cout << getErrorMessage() << std::endl;
         return 1;
     }
     string operation = argv[1], source = argv[2], target = argv[3];

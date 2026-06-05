@@ -13,15 +13,15 @@ private:
 public:
     Pirate();
 
-    Pirate(const string& name, const int& bounty);
+    Pirate(const string& name, int bounty);
 
     ~Pirate() = default;
 
     void setName(const string& name);
 
-    void setBounty(const int& bounty);
+    void setBounty(int bounty);
 
-    string getName();
+    string getName() const;
 
     int getBounty() const;
 

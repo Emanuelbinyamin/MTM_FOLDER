@@ -1,21 +1,21 @@
-
 #include "Pirate.h"
 
-Pirate::Pirate() : name(""), bounty(0) {}
+Pirate::Pirate() : name(""), bounty(0) {
+}
 
-Pirate::Pirate(const string& name, const int& bounty):
-name(name), bounty(bounty){}
+Pirate::Pirate(const string &name, int bounty) : name(name), bounty(bounty) {
+}
 
 
-void Pirate::setName(const string& name){
+void Pirate::setName(const string &name) {
     this->name = name;
 }
 
-void Pirate::setBounty(const int& bounty) {
+void Pirate::setBounty(int bounty) {
     this->bounty = bounty;
 }
 
-std::string Pirate::getName(){
+std::string Pirate::getName() const {
     return name;
 }
 
@@ -23,7 +23,7 @@ int Pirate::getBounty() const {
     return bounty;
 }
 
-std::ostream &operator<<(std::ostream &os, const Pirate &pirate){
+std::ostream &operator<<(std::ostream &os, const Pirate &pirate) {
     os << pirate.name;
     os << " " << pirate.bounty;
     return os;

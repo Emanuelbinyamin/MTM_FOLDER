@@ -52,3 +52,17 @@ Matrix &Matrix::operator=(const Matrix &matrix) {
 Matrix::~Matrix() {
     delete[] mat;
 }
+
+int &Matrix::operator()(int i, int j) {
+    if (i >= n || i < 0 || j >= m || j < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    return mat[i * m + j];
+}
+
+int Matrix::operator()(int i, int j) const {
+    if (i >= n || i < 0 || j >= m || j < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    return mat[i * m + j];
+}

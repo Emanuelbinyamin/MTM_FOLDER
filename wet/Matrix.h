@@ -1,3 +1,5 @@
+#pragma once
+#include "Utilities.h"
 class Matrix {
     int n; //raws
     int m; //columns
@@ -13,4 +15,7 @@ public:
     Matrix &operator=(const Matrix &matrix); //mat1 = mat2
 
     ~Matrix();
+
+    int & operator()(int n, int m);
+    int operator()(int n, int m) const;
 };

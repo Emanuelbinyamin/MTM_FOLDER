@@ -8,6 +8,8 @@ class Matrix {
     int m; //columns
     int *mat;
 
+    static int rowTimesColumn(int i, int j, const Matrix &m1, const Matrix &m2);
+
 public:
     Matrix(int n, int m, int fill = 0);
 
@@ -23,7 +25,12 @@ public:
 
     int operator()(int n, int m) const;
 
+    //if not friend, it would see "cout" as memeber of Matrix class- beacuse its on the left - not good.
     friend std::ostream &operator<<(std::ostream &os, const Matrix &matrix);
 
-    //if not friend, it would see "cout" as memeber of Matrix class- beacuse its on the left - not good.
+    Matrix operator+(const Matrix &other) const;
+
+    Matrix operator-(const Matrix &other) const;
+
+    Matrix operator*(const Matrix &other) const;
 };

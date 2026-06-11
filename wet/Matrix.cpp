@@ -78,3 +78,49 @@ std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
     }
     return os;
 }
+
+Matrix Matrix::operator+(const Matrix &other) const {
+    if (m != other.m || n != other.n) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix return_mat(*this);
+    int size = n * m;
+    for (int i = 0; i < size; i++) {
+        return_mat.mat[i] += other.mat[i];
+    }
+    return return_mat;
+}
+
+Matrix Matrix::operator-(const Matrix &other) const {
+    if (m != other.m || n != other.n) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix return_mat(*this);
+    int size = n * m;
+    for (int i = 0; i < size; i++) {
+        return_mat.mat[i] -= other.mat[i];
+    }
+    return return_mat;
+}
+
+int Matrix::rowTimesColumn(int i, int j, const Matrix &m1, const Matrix &m2) {
+    int sum = 0;
+    for (int k = 0; k < m1.m; k++) {
+        sum += m1.mat[i * m1.m + k] * m2.mat[m2.m * k + j];
+    }
+    return sum;
+}
+
+Matrix Matrix::operator*(const Matrix &other) const {
+    if (m != other.n) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix return_mat(n, other.m);
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < other.m; j++) {
+            return_mat.mat[i * other.m + j] = rowTimesColumn(i, j, *this, other);
+        }
+    }
+    return return_mat;
+}

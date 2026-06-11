@@ -66,3 +66,15 @@ int Matrix::operator()(int i, int j) const {
     }
     return mat[i * m + j];
 }
+
+std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
+    for (int i = 0; i < matrix.n; i++) {
+        os << "|";
+        for (int j = 0; j < matrix.m; j++) {
+            os << matrix.mat[i * matrix.m + j];
+            os << "|";
+        }
+        os << std::endl;
+    }
+    return os;
+}

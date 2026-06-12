@@ -17,9 +17,9 @@ public:
 
     ~Matrix();
 
-    int &operator()(int n, int m);
+    int &operator()(int i, int j);
 
-    int operator()(int n, int m) const;
+    int operator()(int i, int j) const;
 
     Matrix &operator=(const Matrix &matrix); //mat1 = mat2
 

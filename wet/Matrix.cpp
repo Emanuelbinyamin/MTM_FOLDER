@@ -1,5 +1,8 @@
 #include "Matrix.h"
 
+Matrix::Matrix() : n(0), m(0), mat(nullptr) {
+}
+
 Matrix::Matrix(int n, int m, int fill) : n(n), m(m) {
     int size = n * m;
     if (size > 0) {
@@ -12,9 +15,6 @@ Matrix::Matrix(int n, int m, int fill) : n(n), m(m) {
     }
 }
 
-Matrix::Matrix() : n(0), m(0), mat(nullptr) {
-}
-
 Matrix::Matrix(const Matrix &matrix) : n(matrix.n), m(matrix.m) {
     int size = n * m;
     if (size > 0) {
@@ -25,6 +25,24 @@ Matrix::Matrix(const Matrix &matrix) : n(matrix.n), m(matrix.m) {
     } else {
         mat = nullptr;
     }
+}
+
+Matrix::~Matrix() {
+    delete[] mat;
+}
+
+int &Matrix::operator()(int i, int j) {
+    if (i >= n || i < 0 || j >= m || j < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    return mat[i * m + j];
+}
+
+int Matrix::operator()(int i, int j) const {
+    if (i >= n || i < 0 || j >= m || j < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    return mat[i * m + j];
 }
 
 Matrix &Matrix::operator=(const Matrix &matrix) {
@@ -49,22 +67,85 @@ Matrix &Matrix::operator=(const Matrix &matrix) {
     return *this;
 }
 
-Matrix::~Matrix() {
-    delete[] mat;
+Matrix Matrix::operator-() const {
+    Matrix opposite(n, m);
+    for (int i = 0; i < n * m; i++) {
+        opposite.mat[i] = -mat[i];
+    }
+    return opposite;
 }
 
-int &Matrix::operator()(int i, int j) {
-    if (i >= n || i < 0 || j >= m || j < 0) {
-        exitWithError(MatamErrorType::OutOfBounds);
+Matrix &Matrix::operator+=(const Matrix &other) {
+    if (n != other.n || m != other.m) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
     }
-    return mat[i * m + j];
+    for (int i = 0; i < n * m; i++) {
+        mat[i] += other.mat[i];
+    }
+    return *this;
 }
 
-int Matrix::operator()(int i, int j) const {
-    if (i >= n || i < 0 || j >= m || j < 0) {
-        exitWithError(MatamErrorType::OutOfBounds);
+Matrix &Matrix::operator-=(const Matrix &other) {
+    if (n != other.n || m != other.m) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
     }
-    return mat[i * m + j];
+    for (int i = 0; i < n * m; i++) {
+        mat[i] -= other.mat[i];
+    }
+    return *this;
+}
+
+Matrix &Matrix::operator*=(const Matrix &other) {
+    if (m != other.n) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix temp(n, other.m);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < other.m; j++) {
+            int sum = 0;
+            for (int k = 0; k < m; k++) {
+                sum += mat[i * m + k] * other.mat[other.m * k + j];
+            }
+            temp.mat[i * other.m + j] = sum;
+        }
+    }
+    *this = temp;
+    return *this;
+}
+
+Matrix &Matrix::operator*=(int scalar) {
+    for (int i = 0; i < n * m; i++) {
+        mat[i] *= scalar;
+    }
+    return *this;
+}
+
+Matrix operator+(const Matrix &mat1, const Matrix &mat2) {
+    Matrix sumMat(mat1);
+    sumMat += mat2;
+    return sumMat;
+}
+
+Matrix operator-(const Matrix &mat1, const Matrix &mat2) {
+    Matrix differenceMat(mat1);
+    differenceMat -= mat2;
+    return differenceMat;
+}
+
+Matrix operator*(const Matrix &mat1, const Matrix &mat2) {
+    Matrix multiplicationMat(mat1);
+    multiplicationMat *= mat2;
+    return multiplicationMat;
+}
+
+Matrix operator*(const Matrix &mat, int scalar) {
+    Matrix scalarMultiplicationMat(mat);
+    scalarMultiplicationMat *= scalar;
+    return scalarMultiplicationMat;
+}
+
+Matrix operator*(int scalar, const Matrix &mat) {
+    return mat * scalar;
 }
 
 std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
@@ -77,50 +158,4 @@ std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
         os << std::endl;
     }
     return os;
-}
-
-Matrix Matrix::operator+(const Matrix &other) const {
-    if (m != other.m || n != other.n) {
-        exitWithError(MatamErrorType::UnmatchedSizes);
-    }
-    Matrix return_mat(*this);
-    int size = n * m;
-    for (int i = 0; i < size; i++) {
-        return_mat.mat[i] += other.mat[i];
-    }
-    return return_mat;
-}
-
-Matrix Matrix::operator-(const Matrix &other) const {
-    if (m != other.m || n != other.n) {
-        exitWithError(MatamErrorType::UnmatchedSizes);
-    }
-    Matrix return_mat(*this);
-    int size = n * m;
-    for (int i = 0; i < size; i++) {
-        return_mat.mat[i] -= other.mat[i];
-    }
-    return return_mat;
-}
-
-int Matrix::rowTimesColumn(int i, int j, const Matrix &m1, const Matrix &m2) {
-    int sum = 0;
-    for (int k = 0; k < m1.m; k++) {
-        sum += m1.mat[i * m1.m + k] * m2.mat[m2.m * k + j];
-    }
-    return sum;
-}
-
-Matrix Matrix::operator*(const Matrix &other) const {
-    if (m != other.n) {
-        exitWithError(MatamErrorType::UnmatchedSizes);
-    }
-    Matrix return_mat(n, other.m);
-
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < other.m; j++) {
-            return_mat.mat[i * other.m + j] = rowTimesColumn(i, j, *this, other);
-        }
-    }
-    return return_mat;
 }

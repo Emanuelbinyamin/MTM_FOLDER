@@ -1,9 +1,13 @@
 #include "Matrix.h"
+#include <cmath>
 
 Matrix::Matrix() : n(0), m(0), mat(nullptr) {
 }
 
 Matrix::Matrix(int n, int m, int fill) : n(n), m(m) {
+    if (n < 0 || m < 0 || (n == 0 && m != 0) || (n != 0 && m == 0)) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
     int size = n * m;
     if (size > 0) {
         mat = new int[size];
@@ -148,7 +152,7 @@ Matrix operator*(int scalar, const Matrix &mat) {
     return mat * scalar;
 }
 
-bool Matrix::operator==(const Matrix &other) const{
+bool Matrix::operator==(const Matrix &other) const {
     if (n != other.n || m != other.m) {
         return false;
     }
@@ -164,13 +168,13 @@ bool operator!=(const Matrix &mat1, const Matrix &mat2) {
     return !(mat1 == mat2);
 }
 
-Matrix Matrix::rotateClockwise() const{
-    if (n == 0 || m == 0) { // n and m should be both 0 - check
+Matrix Matrix::rotateClockwise() const {
+    if (n == 0 && m == 0) {
         return *this;
     }
-    Matrix rotatedMatrix = Matrix(m,n);
+    Matrix rotatedMatrix = Matrix(m, n);
     int position = 0;
-    for (int i = 0 ; i < m; i++) {
+    for (int i = 0; i < m; i++) {
         for (int j = n - 1; j >= 0; j--) {
             rotatedMatrix.mat[position] = mat[j * m + i];
             position++;
@@ -180,18 +184,41 @@ Matrix Matrix::rotateClockwise() const{
 }
 
 Matrix Matrix::rotateCounterClockwise() const {
-    if (n == 0 || m == 0) { // n and m should be both 0 - check
+    if (n == 0 && m == 0) {
         return *this;
     }
-    Matrix counterRotatedMatrix = Matrix(m,n);
+    Matrix counterRotatedMatrix = Matrix(m, n);
     int position = 0;
-    for (int i = m - 1 ; i >= 0; i--) {
+    for (int i = m - 1; i >= 0; i--) {
         for (int j = 0; j < n; j++) {
             counterRotatedMatrix.mat[position] = mat[j * m + i];
             position++;
         }
     }
     return counterRotatedMatrix;
+}
+
+Matrix Matrix::transpose() const {
+    if (n == 0 && m == 0) {
+        return *this;
+    }
+    Matrix transposeMatrix = Matrix(m, n);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            transposeMatrix.mat[j * n + i] = mat[i * m + j];
+        }
+    }
+    return transposeMatrix;
+}
+
+double Matrix::CalcFrobeniusNorm(const Matrix &mat) {
+    double sum = 0.0;
+    // sums all elements of the matrix squared
+    for (int i = 0; i < mat.m * mat.n; i++) {
+        double val = (double) mat.mat[i];
+        sum += val * val;
+    }
+    return std::sqrt(sum);
 }
 
 std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
@@ -205,4 +232,3 @@ std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
     }
     return os;
 }
-

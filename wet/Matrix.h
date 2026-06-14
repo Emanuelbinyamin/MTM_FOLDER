@@ -39,6 +39,10 @@ public:
 
     Matrix rotateCounterClockwise() const;
 
+    Matrix transpose() const;
+
+    static double CalcFrobeniusNorm(const Matrix &mat);
+
     //if not friend, it would see "cout" as memeber of Matrix class- beacuse its on the left - not good.
     friend std::ostream &operator<<(std::ostream &os, const Matrix &matrix);
 };

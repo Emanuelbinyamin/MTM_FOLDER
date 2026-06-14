@@ -164,6 +164,36 @@ bool operator!=(const Matrix &mat1, const Matrix &mat2) {
     return !(mat1 == mat2);
 }
 
+Matrix Matrix::rotateClockwise() const{
+    if (n == 0 || m == 0) { // n and m should be both 0 - check
+        return *this;
+    }
+    Matrix rotatedMatrix = Matrix(m,n);
+    int position = 0;
+    for (int i = 0 ; i < m; i++) {
+        for (int j = n - 1; j >= 0; j--) {
+            rotatedMatrix.mat[position] = mat[j * m + i];
+            position++;
+        }
+    }
+    return rotatedMatrix;
+}
+
+Matrix Matrix::rotateCounterClockwise() const {
+    if (n == 0 || m == 0) { // n and m should be both 0 - check
+        return *this;
+    }
+    Matrix counterRotatedMatrix = Matrix(m,n);
+    int position = 0;
+    for (int i = m - 1 ; i >= 0; i--) {
+        for (int j = 0; j < n; j++) {
+            counterRotatedMatrix.mat[position] = mat[j * m + i];
+            position++;
+        }
+    }
+    return counterRotatedMatrix;
+}
+
 std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
     for (int i = 0; i < matrix.n; i++) {
         os << "|";

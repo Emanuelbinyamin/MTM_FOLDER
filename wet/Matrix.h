@@ -23,7 +23,6 @@ public:
 
     Matrix &operator=(const Matrix &matrix); //mat1 = mat2
 
-
     Matrix operator-() const;
 
     Matrix &operator+=(const Matrix &other);
@@ -35,6 +34,10 @@ public:
     Matrix &operator*=(int scalar);
 
     bool operator==(const Matrix &other) const;
+
+    Matrix rotateClockwise() const;
+
+    Matrix rotateCounterClockwise() const;
 
     //if not friend, it would see "cout" as memeber of Matrix class- beacuse its on the left - not good.
     friend std::ostream &operator<<(std::ostream &os, const Matrix &matrix);

@@ -34,6 +34,7 @@ public:
 
     Matrix &operator*=(int scalar);
 
+    bool operator==(const Matrix &other) const;
 
     //if not friend, it would see "cout" as memeber of Matrix class- beacuse its on the left - not good.
     friend std::ostream &operator<<(std::ostream &os, const Matrix &matrix);
@@ -48,3 +49,5 @@ Matrix operator*(const Matrix &mat1, const Matrix &mat2);
 Matrix operator*(const Matrix &mat, int scalar);
 
 Matrix operator*(int scalar, const Matrix &mat);
+
+bool operator!=(const Matrix &mat1, const Matrix &mat2);

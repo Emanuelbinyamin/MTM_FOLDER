@@ -148,6 +148,22 @@ Matrix operator*(int scalar, const Matrix &mat) {
     return mat * scalar;
 }
 
+bool Matrix::operator==(const Matrix &other) const{
+    if (n != other.n || m != other.m) {
+        return false;
+    }
+    for (int i = 0; i < m * n; i++) {
+        if (mat[i] != other.mat[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool operator!=(const Matrix &mat1, const Matrix &mat2) {
+    return !(mat1 == mat2);
+}
+
 std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
     for (int i = 0; i < matrix.n; i++) {
         os << "|";
@@ -159,3 +175,4 @@ std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
     }
     return os;
 }
+

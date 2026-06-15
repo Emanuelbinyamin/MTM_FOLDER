@@ -1,5 +1,6 @@
 #include "Matrix.h"
 #include <cmath>
+#include <memory>
 
 Matrix::Matrix() : n(0), m(0), mat(nullptr) {
 }
@@ -220,6 +221,23 @@ double Matrix::CalcFrobeniusNorm(const Matrix &mat) {
     }
     return std::sqrt(sum);
 }
+
+// int CalcDeterminantHelper() {
+//
+// }
+//
+// int Matrix::CalcDeterminant(const Matrix &mat) {
+//     if (mat.n != mat.m) {
+//         exitWithError(MatamErrorType::NotSquareMatrix);
+//     }
+//     if (mat.n == 0) {
+//         return 0;
+//     }
+//     if (mat.n == 1) {
+//         return mat.mat[0];
+//     }
+//
+// }
 
 std::ostream &operator<<(std::ostream &os, const Matrix &matrix) {
     for (int i = 0; i < matrix.n; i++) {

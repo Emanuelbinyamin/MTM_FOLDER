@@ -6,6 +6,12 @@ Matrix::Matrix() : n(0), m(0), mat(nullptr) {
 }
 
 Matrix::Matrix(unsigned int n, unsigned int m, int fill) : n(n), m(m) {
+    if (n == 0 || m == 0) {
+        this->n = 0;
+        this->m = 0;
+        this->mat = nullptr;
+        return;
+    }
     unsigned int size = n * m;
     mat = new int[size];
     for (unsigned int i = 0; i < size; i++) {

@@ -21,6 +21,10 @@ Matrix::Matrix(unsigned int n, unsigned int m, int fill) : n(n), m(m) {
 
 Matrix::Matrix(const Matrix &matrix) : n(matrix.n), m(matrix.m) {
     unsigned int size = n * m;
+    if (size == 0) {
+        mat = nullptr;
+        return;
+    }
     mat = new int[size];
     for (unsigned int i = 0; i < size; i++) {
         mat[i] = matrix.mat[i];

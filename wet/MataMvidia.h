@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include "Matrix.h"
+#include <string>
 #include "Utilities.h"
 
 using std::string;

@@ -87,7 +87,7 @@ std::ostream &operator<<(std::ostream &os, const MataMvidia &movie) {
     os << "Author: " << movie.director << std::endl << std::endl;
     for (unsigned int i = 0; i < movie.length; i++) {
         os << "Frame " << i << ":" << std::endl;
-        os << movie.frames[i] << std::endl << std::endl;
+        os << movie.frames[i] << std::endl;
     }
     os << "-----End of Movie-----" << std::endl;
     return os;

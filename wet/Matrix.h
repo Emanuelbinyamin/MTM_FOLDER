@@ -1,25 +1,25 @@
 #pragma once
-#include <iostream>
 
+#include <iostream>
 #include "Utilities.h"
 
 class Matrix {
-    int n; //rows
-    int m; //columns
+    unsigned int n; //rows
+    unsigned int m; //columns
     int *mat;
 
 public:
     Matrix();
 
-    Matrix(int n, int m, int fill = 0);
+    Matrix(unsigned int n, unsigned int m, int fill = 0);
 
     Matrix(const Matrix &matrix);
 
     ~Matrix();
 
-    int &operator()(int i, int j);
+    int &operator()(unsigned int i, unsigned int j);
 
-    int operator()(int i, int j) const;
+    int operator()(unsigned int i, unsigned int j) const;
 
     Matrix &operator=(const Matrix &matrix); //mat1 = mat2
 

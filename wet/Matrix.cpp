@@ -5,30 +5,19 @@
 Matrix::Matrix() : n(0), m(0), mat(nullptr) {
 }
 
-Matrix::Matrix(int n, int m, int fill) : n(n), m(m) {
-    if (n < 0 || m < 0 || (n == 0 && m != 0) || (n != 0 && m == 0)) {
-        exitWithError(MatamErrorType::OutOfBounds);
-    }
-    int size = n * m;
-    if (size > 0) {
-        mat = new int[size];
-        for (int i = 0; i < size; i++) {
-            mat[i] = fill;
-        }
-    } else {
-        mat = nullptr;
+Matrix::Matrix(unsigned int n, unsigned int m, int fill) : n(n), m(m) {
+    unsigned int size = n * m;
+    mat = new int[size];
+    for (int i = 0; i < size; i++) {
+        mat[i] = fill;
     }
 }
 
 Matrix::Matrix(const Matrix &matrix) : n(matrix.n), m(matrix.m) {
-    int size = n * m;
-    if (size > 0) {
-        mat = new int[size];
-        for (int i = 0; i < size; i++) {
-            mat[i] = matrix.mat[i];
-        }
-    } else {
-        mat = nullptr;
+    unsigned int size = n * m;
+    mat = new int[size];
+    for (int i = 0; i < size; i++) {
+        mat[i] = matrix.mat[i];
     }
 }
 
@@ -36,15 +25,15 @@ Matrix::~Matrix() {
     delete[] mat;
 }
 
-int &Matrix::operator()(int i, int j) {
-    if (i >= n || i < 0 || j >= m || j < 0) {
+int &Matrix::operator()(unsigned int i, unsigned int j) {
+    if (i >= n || j >= m) {
         exitWithError(MatamErrorType::OutOfBounds);
     }
     return mat[i * m + j];
 }
 
-int Matrix::operator()(int i, int j) const {
-    if (i >= n || i < 0 || j >= m || j < 0) {
+int Matrix::operator()(unsigned int i, unsigned int j) const {
+    if (i >= n || j >= m) {
         exitWithError(MatamErrorType::OutOfBounds);
     }
     return mat[i * m + j];
@@ -54,7 +43,7 @@ Matrix &Matrix::operator=(const Matrix &matrix) {
     if (this == &matrix) {
         return *this;
     }
-    int size = matrix.n * matrix.m;
+    unsigned int size = matrix.n * matrix.m;
     int *tempMat = nullptr;
 
     if (size > 0) {
@@ -216,7 +205,7 @@ double Matrix::CalcFrobeniusNorm(const Matrix &mat) {
     double sum = 0.0;
     // sums all elements of the matrix squared
     for (int i = 0; i < mat.m * mat.n; i++) {
-        double val = (double) mat.mat[i];
+        double val = mat.mat[i];
         sum += val * val;
     }
     return std::sqrt(sum);

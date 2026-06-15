@@ -1,7 +1,7 @@
 #pragma once
 
 #include <iostream>
-#include <Matrix.h>
+#include "Matrix.h"
 #include "Utilities.h"
 
 using std::string;
@@ -13,11 +13,23 @@ class MataMvidia {
     unsigned int length; // number of frames
 
 public:
-    MataMvidia(const string& name, const string& director,const Matrix *frames, unsigned int length);
+    MataMvidia(const string &name, const string &director, const Matrix *frames, unsigned int length);
 
-    MataMvidia(const MataMvidia& movie);
+    MataMvidia(const MataMvidia &movie);
 
-    MataMvidia &operator=(const MataMvidia& movie);
+    ~MataMvidia();
 
+    MataMvidia &operator=(const MataMvidia &movie);
 
+    Matrix &operator[](unsigned int index);
+
+    Matrix operator[](unsigned int index) const;
+
+    MataMvidia &operator+=(const MataMvidia &movie);
+
+    MataMvidia &operator+=(const Matrix &mat);
+
+    friend std::ostream &operator<<(std::ostream &os, const MataMvidia &movie);
 };
+
+MataMvidia operator+(const MataMvidia &movie1, const MataMvidia &movie2);

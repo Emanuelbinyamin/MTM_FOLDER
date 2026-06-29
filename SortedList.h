@@ -20,15 +20,6 @@ namespace mtm {
 
     public:
         /**
-         *
-         * the class should support the following public interface:
-         * if needed, use =defualt / =delete
-
-         * iterator:
-         * 5. class ConstIterator;
-         * 6. begin method
-         * 7. end method
-         *
          * functions:
          * 8. insert - inserts a new element to the list
          * 9. remove - removes an element from the list
@@ -47,26 +38,43 @@ namespace mtm {
 
         //destructor
         ~SortedList();
+
+        class ConstIterator;
+
+        ConstIterator begin() const;
+
+        ConstIterator end() const;
     };
 
     template<class T>
     class SortedList<T>::ConstIterator {
         /**
-         * the class should support the following public interface:
-         * if needed, use =defualt / =delete
-         *
-         * constructors and destructor:
-         * 1. a ctor(or ctors) your implementation needs
-         * 2. copy constructor
-         * 3. operator= - assignment operator
-         * 4. ~ConstIterator() - destructor
-         *
          * operators:
          * 5. operator* - returns the element the iterator points to
          * 6. operator++ - advances the iterator to the next element
          * 7. operator!= - returns true if the iterator points to a different element
          *
          */
+        const Node *current;
+
+        // private so no other user than SortedList will create iterators by passing nodes
+        ConstIterator(const Node *node) : current(node) {
+        }
+
+        friend class SortedList;
+
+    public:
+        ConstIterator() : current(nullptr) {
+        }
+
+        // copy c'tor is the default, becuase don't change the iterator so doesn't matter that point to same location.
+        // the iterator isn't the owner of the memory in node
+        ConstIterator(const ConstIterator &other) = default;
+
+        // same reasons
+        ConstIterator &operator=(const ConstIterator &other) = default;
+
+        ~ConstIterator() = default;
     };
 
     template<typename T>
@@ -96,7 +104,7 @@ namespace mtm {
             return *this;
         }
         SortedList<T> temp(other);
-        Node* tempHead = head;
+        Node *tempHead = head;
         head = temp.head;
         temp.head = tempHead;
 
@@ -110,9 +118,19 @@ namespace mtm {
     template<typename T>
     SortedList<T>::~SortedList() {
         while (head != nullptr) {
-            Node* temp = head;
+            Node *temp = head;
             head = head->next;
             delete temp;
         }
+    }
+
+    template<typename T>
+    typename SortedList<T>::ConstIterator SortedList<T>::begin() const {
+        return ConstIterator(head);
+    }
+
+    template<typename T>
+    typename SortedList<T>::ConstIterator SortedList<T>::end() const {
+        return ConstIterator(nullptr);
     }
 }

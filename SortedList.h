@@ -21,9 +21,6 @@ namespace mtm {
     public:
         /**
          * functions:
-         * 8. insert - inserts a new element to the list
-         * 9. remove - removes an element from the list
-         * 10. length - returns the number of elements in the list
          * 11. filter - returns a new list with elements that satisfy a given condition
          * 12. apply - returns a new list with elements that were modified by an operation
          */
@@ -44,7 +41,15 @@ namespace mtm {
         ConstIterator begin() const;
 
         ConstIterator end() const;
+
+        void insert(const T &data); //inserts a new element to the list
+
+        void remove(ConstIterator it); //  removes an element from the list
+
+        int length() const{return counter;};// returns the number of elements in the list
     };
+
+    // in SortedList :
 
     template<class T>
     class SortedList<T>::ConstIterator {
@@ -123,6 +128,16 @@ namespace mtm {
             delete temp;
         }
     }
+
+    template<typename T>
+    void SortedList<T>::insert(const T &data) {
+    }
+
+    template<typename T>
+    void SortedList<T>::remove(ConstIterator it) {
+    }
+
+    // in ConstIterator :
 
     template<typename T>
     typename SortedList<T>::ConstIterator SortedList<T>::begin() const {

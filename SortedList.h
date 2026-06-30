@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 
 namespace mtm {
@@ -46,7 +47,7 @@ namespace mtm {
 
         void remove(ConstIterator it); //  removes an element from the list
 
-        int length() const{return counter;};// returns the number of elements in the list
+        int length() const { return counter; }; // returns the number of elements in the list
     };
 
     // in SortedList :
@@ -108,7 +109,7 @@ namespace mtm {
         if (this == &other) {
             return *this;
         }
-        SortedList<T> temp(other);
+        SortedList temp(other);
         Node *tempHead = head;
         head = temp.head;
         temp.head = tempHead;
@@ -131,10 +132,53 @@ namespace mtm {
 
     template<typename T>
     void SortedList<T>::insert(const T &data) {
+        if (head == nullptr || head->data < data) {
+            head = new Node(data, head);
+            counter++;
+            return;
+        }
+        Node *newNode = new Node(data);
+        Node *curr = head;
+        while (curr->next != nullptr) {
+            if (curr->next->data < data) {
+                newNode->next = curr->next;
+                curr->next = newNode;
+                break;
+            }
+            curr = curr->next;
+        }
+        if (curr->next == nullptr) {
+            curr->next = newNode;
+        }
+        counter++;
     }
 
     template<typename T>
     void SortedList<T>::remove(ConstIterator it) {
+        if (it.current == nullptr) {
+            return;
+        }
+        if (head == it.current) {
+            Node* temp = head;
+            head = head->next;
+            temp->next = nullptr;
+            delete temp;
+            counter--;
+            return;
+        }
+        Node* curr = head;
+        Node* prev = nullptr;
+        while (curr != nullptr && curr != it.current) {
+            prev = curr;
+            curr = curr->next;
+        }
+        if (curr == nullptr) {
+            return;
+        }
+        prev->next = curr->next;
+        curr->next = nullptr;
+        delete curr;
+        counter--;
     }
 
     // in ConstIterator :

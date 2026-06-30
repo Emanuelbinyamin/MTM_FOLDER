@@ -43,9 +43,9 @@ namespace mtm {
 
         ConstIterator end() const;
 
-        void insert(const T &data); //inserts a new element to the list
+        SortedList &insert(const T &data); //inserts a new element to the list
 
-        void remove(ConstIterator it); //  removes an element from the list
+        SortedList &remove(ConstIterator it); //  removes an element from the list
 
         int length() const { return counter; }; // returns the number of elements in the list
     };
@@ -81,6 +81,15 @@ namespace mtm {
         ConstIterator &operator=(const ConstIterator &other) = default;
 
         ~ConstIterator() = default;
+
+        // returns the element the iterator points to
+        const T &operator*() const;
+
+        // advances the iterator to the next element
+        ConstIterator &operator++();
+
+        // returns true if the iterator points to a different element
+        bool operator!=(const ConstIterator &other) const;
     };
 
     template<typename T>
@@ -131,11 +140,11 @@ namespace mtm {
     }
 
     template<typename T>
-    void SortedList<T>::insert(const T &data) {
+    SortedList<T> &SortedList<T>::insert(const T &data) {
         if (head == nullptr || head->data < data) {
             head = new Node(data, head);
             counter++;
-            return;
+            return *this;
         }
         Node *newNode = new Node(data);
         Node *curr = head;
@@ -151,34 +160,36 @@ namespace mtm {
             curr->next = newNode;
         }
         counter++;
+        return *this;
     }
 
     template<typename T>
-    void SortedList<T>::remove(ConstIterator it) {
+    SortedList<T> &SortedList<T>::remove(ConstIterator it) {
         if (it.current == nullptr) {
-            return;
+            return *this;
         }
         if (head == it.current) {
-            Node* temp = head;
+            Node *temp = head;
             head = head->next;
             temp->next = nullptr;
             delete temp;
             counter--;
-            return;
+            return *this;
         }
-        Node* curr = head;
-        Node* prev = nullptr;
+        Node *curr = head;
+        Node *prev = nullptr;
         while (curr != nullptr && curr != it.current) {
             prev = curr;
             curr = curr->next;
         }
         if (curr == nullptr) {
-            return;
+            return *this;
         }
         prev->next = curr->next;
         curr->next = nullptr;
         delete curr;
         counter--;
+        return *this;
     }
 
     // in ConstIterator :
@@ -191,5 +202,17 @@ namespace mtm {
     template<typename T>
     typename SortedList<T>::ConstIterator SortedList<T>::end() const {
         return ConstIterator(nullptr);
+    }
+
+    template<typename T>
+    const T &SortedList<T>::ConstIterator::operator*() const {
+    }
+
+    template<typename T>
+    typename SortedList<T>::ConstIterator &SortedList<T>::ConstIterator::operator++() {
+    }
+
+    template<typename T>
+    bool SortedList<T>::ConstIterator::operator!=(const ConstIterator &other) const {
     }
 }

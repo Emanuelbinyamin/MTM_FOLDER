@@ -11,7 +11,7 @@ namespace mtm {
             T data; // current element data
             Node *next; // next element in the list
 
-            // solo node constructor
+            // node constructor
             Node(const T &data, Node *next = nullptr) : data(data), next(next) {
             }
         };
@@ -20,11 +20,6 @@ namespace mtm {
         int counter;
 
     public:
-        /**
-         * functions:
-         * 11. filter - returns a new list with elements that satisfy a given condition
-         * 12. apply - returns a new list with elements that were modified by an operation
-         */
         // creates an empty list
         SortedList();
 
@@ -39,28 +34,34 @@ namespace mtm {
 
         class ConstIterator;
 
+        // returns a const iterator pointing to the head of the list
         ConstIterator begin() const;
 
+        // returns a const iterator pointing to the end of the list
         ConstIterator end() const;
 
-        SortedList &insert(const T &data); //inserts a new element to the list
+        // inserts a new element to the list
+        SortedList &insert(const T &data);
 
-        SortedList &remove(ConstIterator it); //  removes an element from the list
+        // removes an element from the list
+        SortedList &remove(ConstIterator it);
 
-        int length() const { return counter; }; // returns the number of elements in the list
+        // returns a new list with elements that satisfy a given condition
+        template<class Prediction>
+        SortedList filter(Prediction predict) const;
+
+        // returns a new list with elements that were modified by an operation
+        template<class Operation>
+        SortedList apply(Operation op) const;
+
+        // returns the number of elements in the list
+        int length() const { return counter; };
     };
 
     // in SortedList :
 
     template<class T>
     class SortedList<T>::ConstIterator {
-        /**
-         * operators:
-         * 5. operator* - returns the element the iterator points to
-         * 6. operator++ - advances the iterator to the next element
-         * 7. operator!= - returns true if the iterator points to a different element
-         *
-         */
         const Node *current;
 
         // private so no other user than SortedList will create iterators by passing nodes
@@ -192,6 +193,28 @@ namespace mtm {
         return *this;
     }
 
+    template<typename T>
+    template<class Prediction>
+    SortedList<T> SortedList<T>::filter(Prediction predict) const {
+        SortedList filteredList;
+        for (const T &element: *this) {
+            if (predict(element)) {
+                filteredList.insert(element);
+            }
+        }
+        return filteredList;
+    }
+
+    template<typename T>
+    template<class Operation>
+    SortedList<T> SortedList<T>::apply(Operation op) const {
+        SortedList result;
+        for (const T &element: *this) {
+            result.insert(op(element));
+        }
+        return result;
+    }
+
     // in ConstIterator :
 
     template<typename T>
@@ -206,13 +229,20 @@ namespace mtm {
 
     template<typename T>
     const T &SortedList<T>::ConstIterator::operator*() const {
+        return current->data;
     }
 
     template<typename T>
     typename SortedList<T>::ConstIterator &SortedList<T>::ConstIterator::operator++() {
+        if (current == nullptr) {
+            throw std::out_of_range("Iterator already pointing to the last element");
+        }
+        current = current->next;
+        return *this;
     }
 
     template<typename T>
     bool SortedList<T>::ConstIterator::operator!=(const ConstIterator &other) const {
+        return current != other.current;
     }
 }

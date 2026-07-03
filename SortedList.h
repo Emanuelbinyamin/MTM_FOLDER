@@ -98,19 +98,27 @@ namespace mtm {
     }
 
     template<typename T>
-    SortedList<T>::SortedList(const SortedList &other) : head(nullptr), counter(0) {
+    SortedList<T>::SortedList(const SortedList &other) : head(nullptr), counter(other.counter) {
         if (other.head == nullptr) {
             return;
         }
-        head = new Node(other.head->data);
-        counter++;
-        Node *tempHead = head;
-        Node *tempOther = other.head->next;
-        while (tempOther != nullptr) {
-            tempHead->next = new Node(tempOther->data);
-            tempOther = tempOther->next;
-            tempHead = tempHead->next;
-            counter++;
+        try {
+            head = new Node(other.head->data);
+            Node *tempHead = head;
+            Node *tempOther = other.head->next;
+            while (tempOther != nullptr) {
+                tempHead->next = new Node(tempOther->data);
+                tempOther = tempOther->next;
+                tempHead = tempHead->next;
+            }
+        } catch (...) {
+            // free the memory created until the error.
+            while (head != nullptr) {
+                Node *temp = head;
+                head = head->next;
+                delete temp;
+            }
+            throw;
         }
     }
 
@@ -142,24 +150,19 @@ namespace mtm {
 
     template<typename T>
     SortedList<T> &SortedList<T>::insert(const T &data) {
-        if (head == nullptr || head->data < data) {
+        if (head == nullptr || data > head->data) {
             head = new Node(data, head);
             counter++;
             return *this;
         }
-        Node *newNode = new Node(data);
         Node *curr = head;
-        while (curr->next != nullptr) {
-            if (curr->next->data < data) {
-                newNode->next = curr->next;
-                curr->next = newNode;
-                break;
-            }
+        while (curr->next != nullptr && !(data > curr->next->data)) {
             curr = curr->next;
         }
-        if (curr->next == nullptr) {
-            curr->next = newNode;
-        }
+        Node *newNode = new Node(data);
+        newNode->next = curr->next;
+        curr->next = newNode;
+
         counter++;
         return *this;
     }
@@ -229,6 +232,9 @@ namespace mtm {
 
     template<typename T>
     const T &SortedList<T>::ConstIterator::operator*() const {
+        if (current == nullptr) {
+            throw std::out_of_range("Iterator is out of range");
+        }
         return current->data;
     }
 

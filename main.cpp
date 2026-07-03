@@ -1,4 +1,4 @@
-
+#include "SortedList.h"
 #include <iostream>
 #include "TaskManager.h"
 #include "Task.h"
@@ -285,10 +285,10 @@ bool testListExceptions()
     // Test exception safety in copy constructor
     try
     {
-        SortedList<int> list;
-        list.insert(1);
-        list.insert(2);
-        SortedList<int> copy(list); // This should not throw
+        SortedList<int> list1;
+        list1.insert(1);
+        list1.insert(2);
+        SortedList<int> copy(list1); // This should not throw
     }
     catch (...)
     {
@@ -298,11 +298,11 @@ bool testListExceptions()
     // Test exception safety in assignment operator
     try
     {
-        SortedList<int> list;
-        list.insert(1);
-        list.insert(2);
+        SortedList<int> list2;
+        list2.insert(1);
+        list2.insert(2);
         SortedList<int> another_list;
-        another_list = list; // This should not throw
+        another_list = list2; // This should not throw
     }
     catch (...)
     {
@@ -312,16 +312,16 @@ bool testListExceptions()
     // Ensure proper memory management in case of exceptions (Mock the exception)
     try
     {
-        SortedList<int> list;
-        list.insert(1);
-        list.insert(2);
+        SortedList<int> list3;
+        list3.insert(1);
+        list3.insert(2);
         // Simulate exception during copy constructor
 
         struct MockException : public std::exception
         {
         };
         throw MockException();
-        SortedList<int> copy(list);
+        SortedList<int> copy(list3);
         return false; // Should not reach here
     }
     catch (const std::exception &)

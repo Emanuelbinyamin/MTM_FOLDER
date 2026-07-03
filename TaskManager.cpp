@@ -15,13 +15,16 @@ void TaskManager::assignTask(const string &personName, const Task &task) {
         throw std::runtime_error("the person wasn't found and already have max workers, so can't add");
     }
     Task newTask(task.getPriority(), task.getType(), task.getDescription());
-    newTask.setId(nextTaskId++);
+    newTask.setId(nextTaskId);
     if (index == -1) {
         workers[workersCounter] = Person(personName);
+        workers[workersCounter].assignTask(newTask);
         // using the default operator= , because it was already initialized
-        index = workersCounter++;
+        workersCounter++;
+    } else {
+        workers[index].assignTask(newTask);
     }
-    workers[index].assignTask(newTask);
+    nextTaskId++;
 }
 
 void TaskManager::completeTask(const string &personName) {
@@ -42,19 +45,21 @@ void TaskManager::bumpPriorityByType(TaskType type, int priority) {
     if (priority <= 0) {
         return;
     }
+    // keeping changes in temp array, so if code reaches an exception it won't change only part of the workers tasks
+    SortedList<Task> tempLists[MAX_PERSONS];
     for (int i = 0; i < workersCounter; i++) {
-        const SortedList<Task> currPersonTasks = workers[i].getTasks();
-        SortedList<Task> updatedTasks = SortedList<Task>();
-        for (const Task &task: currPersonTasks) {
+        for (const Task &task: workers[i].getTasks()) {
             if (task.getType() == type) {
                 Task newTask(task.getPriority() + priority, task.getType(), task.getDescription());
                 newTask.setId(task.getId());
-                updatedTasks.insert(newTask);
+                tempLists[i].insert(newTask);
                 continue;
             }
-            updatedTasks.insert(task);
+            tempLists[i].insert(task);
         }
-        workers[i].setTasks(updatedTasks);
+    }
+    for (int i = 0; i < workersCounter; i++) {
+        workers[i].setTasks(tempLists[i]);
     }
 }
 

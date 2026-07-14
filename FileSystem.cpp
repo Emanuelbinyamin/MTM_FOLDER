@@ -8,6 +8,8 @@
 #include <memory>
 #include <stdexcept>
 
+#include "CreateAction.h"
+
 // ── Singleton ────────────────────────────────────────────────────────────────
 
 FileSystem::FileSystem()
@@ -30,6 +32,11 @@ std::unique_ptr<Action> FileSystem::handleHelp()
 {
     return std::make_unique<HelpAction>();
 }
+
+std::unique_ptr<Action> FileSystem::handleCreate() {
+    return std::make_unique<CreateAction>();
+}
+
 
 // TODO: implement the remaining command handlers (create, list, read, write,
 //       delete, search, import, export). Each one should validate its
@@ -64,6 +71,7 @@ void FileSystem::run()
             else if (cmd == "help")
             {
                 action = handleHelp();
+                action = handleCreate();
             }
             // TODO: add the other commands here, e.g.:
             else

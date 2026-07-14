@@ -26,6 +26,7 @@ class FileSystem
     // ── Command handlers ─────────────────────────────────────────────────────
     // Provided example:
     std::unique_ptr<Action> handleHelp();
+    std::unique_ptr<Action> handleCreate();
 
     // TODO: add the handlers for the remaining commands, e.g.:
 

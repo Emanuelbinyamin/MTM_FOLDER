@@ -1,6 +1,6 @@
 #pragma once
+#include "Action.h"
 
-class WriteAction {
+class WriteAction : public Action {
+
 };
-
-

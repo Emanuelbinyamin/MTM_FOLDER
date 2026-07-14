@@ -5,8 +5,8 @@ class Directory : public File {
 public:
     virtual ~Directory() = default;
 
-    virtual std::unique_ptr<Action> CreateReadAction(ReadRequest& request) const override;
-    virtual std::unique_ptr<Action> CreateSearchAction(SearchRequest& request) const override;
+    std::unique_ptr<Action> CreateReadAction(const BasicRequest& request) const override;
+    std::unique_ptr<Action> CreateSearchAction(const ContentRequest& request) const override;
 
 private:
     std::string path;

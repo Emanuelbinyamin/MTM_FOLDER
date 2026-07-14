@@ -71,7 +71,6 @@ void FileSystem::run()
             else if (cmd == "help")
             {
                 action = handleHelp();
-                action = handleCreate();
             }
             // TODO: add the other commands here, e.g.:
             else

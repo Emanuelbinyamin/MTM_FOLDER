@@ -20,11 +20,9 @@ class TextFile : public File {
 public:
     virtual ~TextFile() = default;
 
-    virtual std::unique_ptr<Action> CreateReadAction(ReadRequest &request) const override;
-
-    virtual std::unique_ptr<Action> CreateWriteAction(WriteRequest &request) const override;
-
-    virtual std::unique_ptr<Action> CreateSearchAction(SearchRequest &request) const override;
+    std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const override;
+    std::unique_ptr<Action> CreateWriteAction(const ContentRequest &request) const override;
+    std::unique_ptr<Action> CreateSearchAction(const ContentRequest &request) const override;
 
     // TextFile-specific content API
     virtual void WriteContent(const std::string &content); // append one line
@@ -34,7 +32,5 @@ public:
 private:
     // TODO: decide which data members a TextFile needs
     //       (e.g. its name, its parent, and where it stores its lines).
-    std::string name;
-    const Directory *parent = nullptr;
     std::vector<std::string> lines;
 };

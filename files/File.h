@@ -2,7 +2,10 @@
 #include "Action.h"
 #include <string>
 #include <memory>
+#include <utility>
 #include <vector>
+
+#include "Directory.h"
 
 /*
 Forward declarations of classes used in the request structs and File interface.
@@ -20,19 +23,35 @@ feel free to add more forward declarations if you need them or change existing o
 // Tip: think about what information each Create*Action must hand to its Action.
 // ─────────────────────────────────────────────────────────────────────────────
 
-struct ReadRequest
+struct BasicRequest
 {
-    // TODO: add the fields your read actions need.
+    // list delete and read
+    std::string dirPath;
+    std::string fileName;
+    BasicRequest(std::string dirPath, std::string fileName)
+        : dirPath(std::move(dirPath)), fileName(std::move(fileName)){}
+    ~BasicRequest() = default;
 };
 
-struct WriteRequest
+struct ContentRequest
 {
-    // TODO: add the fields your write/create/delete actions need.
+    // write and search
+    std::string dirPath;
+    std::string fileName;
+    std::string content;
+    ContentRequest(std::string dirPath, std::string fileName, std::string content)
+        : dirPath(std::move(dirPath)), fileName(std::move(fileName)), content(std::move(content)){}
+    ~ContentRequest() = default;
 };
 
-struct SearchRequest
-{
-    // TODO: add the fields your search actions need.
+struct CreateRequest {
+    std::string type;
+    std::string dirPath;
+    std::string name;
+    std::string targetPath;
+    CreateRequest(std::string type, std::string dirPath, std::string name, std::string targetPath = "")
+        :type(std::move(type)), dirPath(std::move(dirPath)), name(std::move(name)), targetPath(std::move(targetPath)){}
+    ~CreateRequest() = default;
 };
 
 
@@ -48,14 +67,19 @@ struct SearchRequest
 // ─────────────────────────────────────────────────────────────────────────────
 class File
 {
+protected:
+    std::string name;
+    Directory* parent = nullptr;
 public:
     virtual ~File() = default;
 
     std::string getName() const;
 
     // Each concrete File builds the Action appropriate for its own type.
-    virtual std::unique_ptr<Action> CreateReadAction(ReadRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateWriteAction(WriteRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateSearchAction(SearchRequest& request) const = 0;
-
+    virtual std::unique_ptr<Action> CreateReadAction(const BasicRequest& request) const = 0;
+    virtual std::unique_ptr<Action> CreateDeleteAction(const BasicRequest& request) const = 0;
+    virtual std::unique_ptr<Action> CreateListAction(const BasicRequest& request) const = 0;
+    virtual std::unique_ptr<Action> CreateWriteAction(const ContentRequest& request) const = 0;
+    virtual std::unique_ptr<Action> CreateSearchAction(const ContentRequest& request) const = 0;
+    virtual std::unique_ptr<Action> CreateCreateAction(const CreateRequest& request) const = 0;
 };

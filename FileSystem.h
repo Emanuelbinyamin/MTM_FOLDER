@@ -14,28 +14,45 @@
 // commands (create, list, read, write, delete, search, import, export, history)
 // are YOUR job.
 // ─────────────────────────────────────────────────────────────────────────────
-class FileSystem
-{
+class FileSystem {
     // Singleton - private constructor
     FileSystem();
 
     // Delete copy constructor and assignment operator
-    FileSystem(const FileSystem&) = delete;
-    FileSystem& operator=(const FileSystem&) = delete;
+    FileSystem(const FileSystem &) = delete;
+
+    FileSystem &operator=(const FileSystem &) = delete;
 
     // ── Command handlers ─────────────────────────────────────────────────────
-    // Provided example:
     std::unique_ptr<Action> handleHelp();
-    std::unique_ptr<Action> handleCreate();
 
-    // TODO: add the handlers for the remaining commands, e.g.:
+    std::unique_ptr<Action> handleCreate(const std::string &type, const std::string &dirPath, const std::string &name);
+
+    std::unique_ptr<Action> handleDelete(const std::string &dirPath, const std::string &name);
+
+    std::unique_ptr<Action> handleRead(const std::string &dirPath, const std::string &name);
+
+    std::unique_ptr<Action> handleWrite(const std::string &dirPath, const std::string &name,
+                                        const std::string &content);
+
+    std::unique_ptr<Action> handleSearch(const std::string &dirPath, const std::string &name, const std::string &word);
+
+    std::unique_ptr<Action> handleList(const std::string &dirPath);
+
+    std::unique_ptr<Action> handleHistory();
+
+    std::unique_ptr<Action> handleExit();
 
 public:
-    ~FileSystem();
+    ~FileSystem() = default;
+
+    // the root Directory "/" (it has no parent)
+    Directory root;
 
     // Singleton instance getter
-    static FileSystem& getInstance();
+    static FileSystem &getInstance();
+
+    std::vector<std::unique_ptr<Action> > history;
 
     void run(); // interactive shell
-
 };

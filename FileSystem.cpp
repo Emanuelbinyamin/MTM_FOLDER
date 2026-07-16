@@ -1,55 +1,89 @@
 #include "FileSystem.h"
 #include "Utilities.h"
 #include "Action.h"
+#include "File.h"
+
 #include "HelpAction.h"
-// TODO: include the headers of the files/actions you implement
-//       (Directory.h, TextFile.h, SymbolicLink.h, FileFactory.h, your actions, ...)
+#include "ExitAction.h"
+#include "CreateAction.h"
+#include "DeleteAction.h"
+#include "ReadAction.h"
+#include "WriteAction.h"
+#include "SearchAction.h"
+#include "ListAction.h"
+#include "HistoryAction.h"
+
+#include "Directory.h"
+#include "TextFile.h"
+#include "SymbolicLink.h"
+
 #include <iostream>
 #include <memory>
 #include <stdexcept>
-
-#include "CreateAction.h"
+#include <vector>
+#include <string>
 
 // ── Singleton ────────────────────────────────────────────────────────────────
 
-FileSystem::FileSystem()
-{
-    // TODO: initialize `root` as the root Directory "/" (it has no parent).
-    // e.g.:  root = std::make_shared<Directory>("/", nullptr);
+FileSystem::FileSystem() : root("/", nullptr) {
 }
 
-FileSystem::~FileSystem() = default;
-
-FileSystem& FileSystem::getInstance()
-{
+FileSystem &FileSystem::getInstance() {
     static FileSystem instance;
     return instance;
 }
 
 // ── Command handlers ─────────────────────────────────────────────────────────
 
-std::unique_ptr<Action> FileSystem::handleHelp()
-{
-    return std::make_unique<HelpAction>();
-}
-
-std::unique_ptr<Action> FileSystem::handleCreate() {
-    return std::make_unique<CreateAction>();
-}
-
-
-// TODO: implement the remaining command handlers (create, list, read, write,
-//       delete, search, import, export). Each one should validate its
+// TODO: Each one should validate its
 //       arguments, locate the relevant file/directory, build the matching
 //       request, and return the Action produced by the file's Create*Action.
 
+std::unique_ptr<Action> FileSystem::handleHelp() {
+    return std::make_unique<HelpAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleCreate(const std::string &type, const std::string &dirPath,
+                                                 const std::string &name) {
+    return std::make_unique<CreateAction>();
+    // בעתיד: כאן תעביר את המשתנים לתוך CreateRequest
+}
+
+std::unique_ptr<Action> FileSystem::handleDelete(const std::string &dirPath, const std::string &name) {
+    return std::make_unique<DeleteAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleRead(const std::string &dirPath, const std::string &name) {
+    return std::make_unique<ReadAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleWrite(const std::string &dirPath, const std::string &name,
+                                                const std::string &content) {
+    return std::make_unique<WriteAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleSearch(const std::string &dirPath, const std::string &name,
+                                                 const std::string &word) {
+    return std::make_unique<SearchAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
+    return std::make_unique<ListAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleHistory() {
+    return std::make_unique<HistoryAction>();
+}
+
+std::unique_ptr<Action> FileSystem::handleExit() {
+    return std::make_unique<ExitAction>();
+}
+
 // ── Main CLI loop ─────────────────────────────────────────────────────────────
 
-void FileSystem::run()
-{
+void FileSystem::run() {
     std::string line;
-    while (true)
-    {
+    while (true) {
         Utilities::printPrompt();
         if (!std::getline(std::cin, line))
             break;
@@ -58,36 +92,56 @@ void FileSystem::run()
         if (args.empty())
             continue;
 
-        const std::string& cmd = args[0];
+        const std::string &cmd = args[0];
 
-        try
-        {
+        try {
             std::unique_ptr<Action> action;
 
-            if (cmd == "exit")
-            {
+            if (cmd == "exit") {
                 break;
-            }
-            else if (cmd == "help")
-            {
+            } else if (cmd == "help") {
                 action = handleHelp();
-            }
-            // TODO: add the other commands here, e.g.:
-            else
-            {
+            } else if (cmd == "create") {
+                if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
+                action = handleCreate(args[1], args[2], args[3]);
+            } else if (cmd == "delete") {
+                if (args.size() < 3) throw std::runtime_error(Utilities::commandErrorMsg());
+                action = handleDelete(args[1], args[2]);
+            } else if (cmd == "list") {
+                if (args.size() < 2) throw std::runtime_error(Utilities::commandErrorMsg());
+                action = handleList(args[1]);
+            } else if (cmd == "read") {
+                if (args.size() < 3) throw std::runtime_error(Utilities::commandErrorMsg());
+                action = handleRead(args[1], args[2]);
+            } else if (cmd == "write") {
+                if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
+
+                std::string content = "";
+                for (size_t i = 3; i < args.size(); ++i) {
+                    content += args[i];
+                    if (i < args.size() - 1) {
+                        content += " ";
+                    }
+                }
+                action = handleWrite(args[1], args[2], content);
+            } else if (cmd == "search") {
+                if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
+                action = handleSearch(args[1], args[2], args[3]);
+            } else if (cmd == "history") {
+                action = handleHistory();
+            } else {
                 throw std::runtime_error(Utilities::commandErrorMsg());
             }
 
-            if (action)
-            {
+            if (action) {
                 action->execute();
                 Utilities::printActionExecuted(cmd);
-                // TODO: record executed commands in `history` (help/history are
-                //       usually NOT recorded).
+
+                if (cmd != "help" && cmd != "history") {
+                    history.push_back(std::move(action));
+                }
             }
-        }
-        catch (const std::exception& e)
-        {
+        } catch (const std::exception &e) {
             Utilities::printError(e.what());
         }
     }

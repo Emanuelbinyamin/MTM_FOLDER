@@ -1,12 +1,14 @@
 #pragma once
 #include "Action.h"
+#include "Directory.h"
 
 class DeleteAction : public Action {
 private:
-    std::string dirPath;
+    Directory *targetDir;
     std::string name;
+
 public:
-    DeleteAction(std::string dirPath,std::string name);
+    DeleteAction(Directory *targetDir, const std::string &name);
 
     ~DeleteAction() override = default;
 

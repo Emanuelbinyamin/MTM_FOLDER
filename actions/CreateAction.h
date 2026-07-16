@@ -1,16 +1,15 @@
 #pragma once
 #include "Action.h"
+#include "Directory.h"
 
 class CreateAction : public Action {
 private:
+    Directory* targetDir;
     std::string type;
-    std::string dirPath;
     std::string name;
 
 public:
-    CreateAction(std::string type,std::string dirPath,std::string name);
-
+    CreateAction(Directory* targetDir, const std::string& type, const std::string& name);
     ~CreateAction() override = default;
-
     void execute() const override;
 };

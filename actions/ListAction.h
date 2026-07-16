@@ -1,12 +1,13 @@
 #pragma once
 #include "Action.h"
+#include "Directory.h"
 
 class ListAction : public Action {
 private:
-    std::string dirPath;
+    Directory *targetDir;
 
 public:
-    explicit ListAction(std::string dirPath);
+    explicit ListAction(Directory *targetDir);
 
     ~ListAction() override = default;
 

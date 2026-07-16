@@ -18,11 +18,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 class TextFile : public File {
 public:
-    virtual ~TextFile() = default;
+    TextFile(const std::string &name, Directory *parent);
+
+    ~TextFile() override = default;
 
     std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const override;
+
     std::unique_ptr<Action> CreateWriteAction(const ContentRequest &request) const override;
+
     std::unique_ptr<Action> CreateSearchAction(const ContentRequest &request) const override;
+
+    std::unique_ptr<Action> CreateDeleteAction(const BasicRequest &request) const override;
+
+    std::unique_ptr<Action> CreateListAction(const BasicRequest &request) const override;
+
+    std::unique_ptr<Action> CreateCreateAction(const CreateRequest &request) const override;
 
     // TextFile-specific content API
     virtual void WriteContent(const std::string &content); // append one line
@@ -30,7 +40,5 @@ public:
 
 
 private:
-    // TODO: decide which data members a TextFile needs
-    //       (e.g. its name, its parent, and where it stores its lines).
     std::vector<std::string> lines;
 };

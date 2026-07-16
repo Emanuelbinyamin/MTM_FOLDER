@@ -4,7 +4,7 @@
 #include <memory>
 #include <utility>
 #include <vector>
-
+#include "Utilities.h"
 #include "Directory.h"
 
 /*
@@ -23,24 +23,28 @@ feel free to add more forward declarations if you need them or change existing o
 // Tip: think about what information each Create*Action must hand to its Action.
 // ─────────────────────────────────────────────────────────────────────────────
 
-struct BasicRequest
-{
+struct BasicRequest {
     // list delete and read
     std::string dirPath;
     std::string fileName;
+
     BasicRequest(std::string dirPath, std::string fileName)
-        : dirPath(std::move(dirPath)), fileName(std::move(fileName)){}
+        : dirPath(std::move(dirPath)), fileName(std::move(fileName)) {
+    }
+
     ~BasicRequest() = default;
 };
 
-struct ContentRequest
-{
+struct ContentRequest {
     // write and search
     std::string dirPath;
     std::string fileName;
     std::string content;
+
     ContentRequest(std::string dirPath, std::string fileName, std::string content)
-        : dirPath(std::move(dirPath)), fileName(std::move(fileName)), content(std::move(content)){}
+        : dirPath(std::move(dirPath)), fileName(std::move(fileName)), content(std::move(content)) {
+    }
+
     ~ContentRequest() = default;
 };
 
@@ -49,8 +53,11 @@ struct CreateRequest {
     std::string dirPath;
     std::string name;
     std::string targetPath;
+
     CreateRequest(std::string type, std::string dirPath, std::string name, std::string targetPath = "")
-        :type(std::move(type)), dirPath(std::move(dirPath)), name(std::move(name)), targetPath(std::move(targetPath)){}
+        : type(std::move(type)), dirPath(std::move(dirPath)), name(std::move(name)), targetPath(std::move(targetPath)) {
+    }
+
     ~CreateRequest() = default;
 };
 
@@ -65,21 +72,26 @@ struct CreateRequest {
 // This is a pure interface: it is up to YOU to decide the data members and
 // constructors of your concrete files.
 // ─────────────────────────────────────────────────────────────────────────────
-class File
-{
+class File {
 protected:
     std::string name;
-    Directory* parent = nullptr;
+    Directory *parent = nullptr;
+
 public:
     virtual ~File() = default;
 
     std::string getName() const;
 
     // Each concrete File builds the Action appropriate for its own type.
-    virtual std::unique_ptr<Action> CreateReadAction(const BasicRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateDeleteAction(const BasicRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateListAction(const BasicRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateWriteAction(const ContentRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateSearchAction(const ContentRequest& request) const = 0;
-    virtual std::unique_ptr<Action> CreateCreateAction(const CreateRequest& request) const = 0;
+    virtual std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const = 0;
+
+    virtual std::unique_ptr<Action> CreateDeleteAction(const BasicRequest &request) const = 0;
+
+    virtual std::unique_ptr<Action> CreateListAction(const BasicRequest &request) const = 0;
+
+    virtual std::unique_ptr<Action> CreateWriteAction(const ContentRequest &request) const = 0;
+
+    virtual std::unique_ptr<Action> CreateSearchAction(const ContentRequest &request) const = 0;
+
+    virtual std::unique_ptr<Action> CreateCreateAction(const CreateRequest &request) const = 0;
 };

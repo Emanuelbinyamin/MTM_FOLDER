@@ -1,13 +1,13 @@
 #pragma once
 #include "Action.h"
+#include "File.h"
 
 class ReadAction : public Action {
 private:
-    std::string dirPath;
-    std::string name;
+    File *targetFile;
 
 public:
-    ReadAction(std::string dirPath, std::string name);
+    explicit ReadAction(File *targetFile);
 
     ~ReadAction() override = default;
 

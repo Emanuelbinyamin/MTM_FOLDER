@@ -2,8 +2,6 @@
 #include "Action.h"
 
 class HistoryAction : public Action {
-private:
-
 public:
     void execute() const override;
 

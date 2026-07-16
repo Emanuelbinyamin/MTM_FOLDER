@@ -3,13 +3,21 @@
 
 class Directory : public File {
 public:
-    virtual ~Directory() = default;
+    ~Directory() override = default;
+
+    Directory(const std::string& name, Directory *parent);
 
     std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const override;
 
+    std::unique_ptr<Action> CreateWriteAction(const ContentRequest &request) const override;
+
     std::unique_ptr<Action> CreateSearchAction(const ContentRequest &request) const override;
 
-    Directory(std::string name, Directory *parent);
+    std::unique_ptr<Action> CreateDeleteAction(const BasicRequest &request) const override;
+
+    std::unique_ptr<Action> CreateListAction(const BasicRequest &request) const override;
+
+    std::unique_ptr<Action> CreateCreateAction(const CreateRequest &request) const override;
 
 private:
     std::vector<std::unique_ptr<File> > files;

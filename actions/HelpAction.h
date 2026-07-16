@@ -1,9 +1,7 @@
 #pragma once
 #include "Action.h"
-#include <string>
 
-class HelpAction : public Action
-{
+class HelpAction : public Action {
 public:
     static const std::string HELP_MSG;
     static const std::string EXIT_MSG;
@@ -18,5 +16,6 @@ public:
     static const std::string EXPORT_MSG;
 
     HelpAction() = default;
+
     void execute() const override;
 };

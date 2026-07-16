@@ -1,14 +1,14 @@
 #pragma once
 #include "Action.h"
+#include "File.h"
 
 class SearchAction : public Action {
 private:
-    std::string dirPath;
-    std::string name;
+    File *targetFile;
     std::string word;
 
 public:
-    SearchAction(std::string dirPath, std::string name, std::string word);
+    SearchAction(File *targetFile, const std::string &word);
 
     ~SearchAction() override = default;
 

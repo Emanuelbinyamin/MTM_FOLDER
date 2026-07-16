@@ -2,7 +2,15 @@
 #include "Action.h"
 
 class WriteAction : public Action {
+private:
+    std::string dirPath;
+    std::string name;
+    std::string content;
 
-    WriteAction() = default;
+public:
+    WriteAction(std::string dirPath, std::string name, std::string content);
+
+    ~WriteAction() override = default;
+
     void execute() const override;
 };

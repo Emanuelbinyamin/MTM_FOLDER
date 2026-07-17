@@ -87,7 +87,7 @@ protected:
 public:
     virtual ~File() = default;
 
-    std::string getName() const;
+    std::string getName() const { return name; }
 
     // Each concrete File builds the Action appropriate for its own type.
     virtual std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const = 0;

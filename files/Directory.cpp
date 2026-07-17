@@ -24,3 +24,7 @@ void Directory::removeFile(const std::string &fileName) {
     }
     throw std::runtime_error(Utilities::commandErrorMsg());
 }
+
+const std::vector<std::unique_ptr<File> > &Directory::getFiles() const {
+    return files;
+}

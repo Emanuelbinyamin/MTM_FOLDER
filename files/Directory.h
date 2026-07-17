@@ -23,6 +23,8 @@ public:
 
     void removeFile(const std::string &fileName);
 
+    const std::vector<std::unique_ptr<File> > &getFiles() const;
+
 private:
     std::vector<std::unique_ptr<File> > files;
 };

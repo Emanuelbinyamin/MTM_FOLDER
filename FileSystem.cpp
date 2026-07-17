@@ -132,8 +132,9 @@ void FileSystem::run() {
             } else {
                 throw std::runtime_error(Utilities::commandErrorMsg());
             }
+            if (action && cmd != "exit") {
+                action->setCommandLine(line);
 
-            if (action) {
                 action->execute();
                 Utilities::printActionExecuted(cmd);
 

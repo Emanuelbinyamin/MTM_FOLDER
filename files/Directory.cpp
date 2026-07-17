@@ -11,6 +11,22 @@ std::unique_ptr<Action> Directory::CreateWriteAction(const ContentRequest &reque
     throw std::runtime_error(Utilities::commandErrorMsg());
 }
 
+std::unique_ptr<Action> Directory::CreateListAction(const BasicRequest &request) const {
+    return std::make_unique<ListAction>(const_cast<Directory*>(this));
+}
+
+std::unique_ptr<Action> Directory::CreateDeleteAction(const BasicRequest &request) const {
+    return std::make_unique<DeleteAction>(const_cast<Directory*>(this), request.fileName);
+}
+
+std::unique_ptr<Action> Directory::CreateCreateAction(const CreateRequest &request) const {
+    return std::make_unique<CreateAction>(const_cast<Directory*>(this), request.type, request.name);
+}
+
+std::unique_ptr<Action> Directory::CreateSearchAction(const ContentRequest &request) const {
+      return std::make_unique<SearchAction>(const_cast<Directory*>(this), request.content);
+}
+
 void Directory::addFile(std::unique_ptr<File> file) {
     files.push_back(std::move(file));
 }

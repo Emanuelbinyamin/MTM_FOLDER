@@ -1,5 +1,9 @@
 #pragma once
 #include "File.h"
+#include "ListAction.h"
+#include "DeleteAction.h"
+#include "CreateAction.h"
+#include "SearchAction.h"
 
 class Directory : public File {
 public:

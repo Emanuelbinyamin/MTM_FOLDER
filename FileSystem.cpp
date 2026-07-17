@@ -33,6 +33,42 @@ FileSystem &FileSystem::getInstance() {
     return instance;
 }
 
+// not a method :
+// get : string path, make it into a pointer to the target Directory
+Directory *resolveDirectory(Directory *root, const std::string &path) {
+    if (path == "/" || path.empty()) {
+        return root;
+    }
+
+    // splits the path string
+    std::vector<std::string> parts = Utilities::split(path);
+
+    //iterates down from the root.
+    Directory *current = root;
+    for (const std::string &part: parts) {
+        bool found = false;
+
+        for (const auto &file: current->getFiles()) {
+            if (file->getName() == part) {
+                if (file->isDir()) {
+                    // עכשיו אנחנו בטוחים ב-100% שזה Directory, ולכן static_cast חוקי, בטוח, ומהיר
+                    Directory *nextDir = static_cast<Directory *>(file.get());
+                    current = nextDir;
+                    found = true;
+                    break;
+                } else {
+                    // מצאנו קובץ באותו שם, אבל הוא לא תיקייה ולכן אי אפשר להמשיך לצלול בנתיב
+                    throw std::runtime_error(Utilities::FileNotFoundMsg());
+                }
+            }
+        }
+        if (!found) {
+            throw std::runtime_error(Utilities::FileNotFoundMsg());
+        }
+    }
+    return current;
+}
+
 // ── Command handlers ─────────────────────────────────────────────────────────
 
 // TODO: Each one should validate its
@@ -45,30 +81,59 @@ std::unique_ptr<Action> FileSystem::handleHelp() {
 
 std::unique_ptr<Action> FileSystem::handleCreate(const std::string &type, const std::string &dirPath,
                                                  const std::string &name) {
-    return std::make_unique<CreateAction>();
-    // בעתיד: כאן תעביר את המשתנים לתוך CreateRequest
+    Directory *dir = resolveDirectory(&root, dirPath);
+    CreateRequest req(type, dirPath, name);
+    return dir->CreateCreateAction(req);
 }
 
 std::unique_ptr<Action> FileSystem::handleDelete(const std::string &dirPath, const std::string &name) {
-    return std::make_unique<DeleteAction>();
+    Directory *dir = resolveDirectory(&root, dirPath);
+    BasicRequest req(dirPath, name);
+    return dir->CreateDeleteAction(req);
 }
 
 std::unique_ptr<Action> FileSystem::handleRead(const std::string &dirPath, const std::string &name) {
-    return std::make_unique<ReadAction>();
+    Directory *dir = resolveDirectory(&root, dirPath);
+
+    for (const auto &file: dir->getFiles()) {
+        if (file->getName() == name) {
+            BasicRequest req(dirPath, name);
+            return file->CreateReadAction(req);
+        }
+    }
+    throw std::runtime_error(Utilities::FileNotFoundMsg());
 }
 
 std::unique_ptr<Action> FileSystem::handleWrite(const std::string &dirPath, const std::string &name,
                                                 const std::string &content) {
-    return std::make_unique<WriteAction>();
+    Directory *dir = resolveDirectory(&root, dirPath);
+
+    for (const auto &file: dir->getFiles()) {
+        if (file->getName() == name) {
+            ContentRequest req(dirPath, name, content);
+            return file->CreateWriteAction(req);
+        }
+    }
+    throw std::runtime_error(Utilities::FileNotFoundMsg());
 }
 
 std::unique_ptr<Action> FileSystem::handleSearch(const std::string &dirPath, const std::string &name,
                                                  const std::string &word) {
-    return std::make_unique<SearchAction>();
+    Directory *dir = resolveDirectory(&root, dirPath);
+
+    for (const auto &file: dir->getFiles()) {
+        if (file->getName() == name) {
+            ContentRequest req(dirPath, name, word);
+            return file->CreateSearchAction(req);
+        }
+    }
+    throw std::runtime_error(Utilities::FileNotFoundMsg());
 }
 
 std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
-    return std::make_unique<ListAction>();
+    Directory *dir = resolveDirectory(&root, dirPath);
+    BasicRequest req(dirPath, "");
+    return dir->CreateListAction(req);
 }
 
 std::unique_ptr<Action> FileSystem::handleHistory() {

@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 #include <vector>
-
+#include "Directory.h"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // FileSystem — the Singleton front-end for the whole virtual FS.
@@ -56,3 +56,5 @@ public:
 
     void run(); // interactive shell
 };
+
+Directory *resolveDirectory(Directory *root, const std::string &path);

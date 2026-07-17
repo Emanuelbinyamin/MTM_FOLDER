@@ -27,6 +27,8 @@ public:
 
     void removeFile(const std::string &fileName);
 
+    bool isDir() const override { return true; }
+
     const std::vector<std::unique_ptr<File> > &getFiles() const;
 
 private:

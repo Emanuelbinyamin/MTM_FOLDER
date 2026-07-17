@@ -89,6 +89,9 @@ public:
 
     std::string getName() const { return name; }
 
+    //only in Directory will be overrided, so all not Directory - gets false.
+    virtual bool isDir() const { return false; }
+
     // Each concrete File builds the Action appropriate for its own type.
     virtual std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const = 0;
 

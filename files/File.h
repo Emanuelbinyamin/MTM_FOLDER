@@ -5,7 +5,11 @@
 #include <utility>
 #include <vector>
 #include "Utilities.h"
-#include "Directory.h"
+
+// Forward declaration to resolve circular dependency.
+// Using #include "Directory.h" here breaks the inheritance tree
+// and causes unique_ptr conversion errors (incomplete type).
+class Directory;
 
 /*
 Forward declarations of classes used in the request structs and File interface.
@@ -76,7 +80,9 @@ class File {
 protected:
     std::string name;
     Directory *parent = nullptr;
-    File(std::string name, Directory *parent) : name(std::move(name)), parent(parent) {}
+
+    File(std::string name, Directory *parent) : name(std::move(name)), parent(parent) {
+    }
 
 public:
     virtual ~File() = default;

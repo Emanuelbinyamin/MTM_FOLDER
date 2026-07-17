@@ -1,8 +1,6 @@
 #include "Directory.h"
 
-Directory::Directory(std::string name, Directory *parent) {
-    this->name = std::move(name);
-    this->parent = parent;
+Directory::Directory(const std::string &name, Directory *parent) : File(name, parent) {
 }
 
 std::unique_ptr<Action> Directory::CreateReadAction(const BasicRequest &request) const {
@@ -10,5 +8,19 @@ std::unique_ptr<Action> Directory::CreateReadAction(const BasicRequest &request)
 }
 
 std::unique_ptr<Action> Directory::CreateWriteAction(const ContentRequest &request) const {
+    throw std::runtime_error(Utilities::commandErrorMsg());
+}
+
+void Directory::addFile(std::unique_ptr<File> file) {
+    files.push_back(std::move(file));
+}
+
+void Directory::removeFile(const std::string &fileName) {
+    for (auto it = files.begin(); it != files.end(); ++it) {
+        if ((*it)->getName() == fileName) {
+            files.erase(it);
+            return;
+        }
+    }
     throw std::runtime_error(Utilities::commandErrorMsg());
 }

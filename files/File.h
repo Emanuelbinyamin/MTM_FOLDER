@@ -76,6 +76,7 @@ class File {
 protected:
     std::string name;
     Directory *parent = nullptr;
+    File(std::string name, Directory *parent) : name(std::move(name)), parent(parent) {}
 
 public:
     virtual ~File() = default;

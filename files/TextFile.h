@@ -22,6 +22,8 @@ public:
 
     ~TextFile() override = default;
 
+    bool isDir() const override;
+
     std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const override;
 
     std::unique_ptr<Action> CreateWriteAction(const ContentRequest &request) const override;

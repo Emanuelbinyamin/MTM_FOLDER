@@ -26,7 +26,7 @@ class FileSystem {
     // ── Command handlers ─────────────────────────────────────────────────────
     std::unique_ptr<Action> handleHelp();
 
-    std::unique_ptr<Action> handleCreate(const std::string &type, const std::string &dirPath, const std::string &name);
+    std::unique_ptr<Action> handleCreate(const std::string &type, const std::string &dirPath, const std::string &name, const std::string &targetPath);
 
     std::unique_ptr<Action> handleDelete(const std::string &dirPath, const std::string &name);
 

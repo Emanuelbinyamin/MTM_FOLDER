@@ -51,13 +51,13 @@ Directory *resolveDirectory(Directory *root, const std::string &path) {
         for (const auto &file: current->getFiles()) {
             if (file->getName() == part) {
                 if (file->isDir()) {
-                    // עכשיו אנחנו בטוחים ב-100% שזה Directory, ולכן static_cast חוקי, בטוח, ומהיר
+                    // now we know it's a dir so static cast is legal
                     Directory *nextDir = static_cast<Directory *>(file.get());
                     current = nextDir;
                     found = true;
                     break;
                 } else {
-                    // מצאנו קובץ באותו שם, אבל הוא לא תיקייה ולכן אי אפשר להמשיך לצלול בנתיב
+                    // we found a file with the same name, but he is not a dir
                     throw std::runtime_error(Utilities::FileNotFoundMsg());
                 }
             }
@@ -80,9 +80,9 @@ std::unique_ptr<Action> FileSystem::handleHelp() {
 }
 
 std::unique_ptr<Action> FileSystem::handleCreate(const std::string &type, const std::string &dirPath,
-                                                 const std::string &name) {
+                                                 const std::string &name, const std::string &targetPath) {
     Directory *dir = resolveDirectory(&root, dirPath);
-    CreateRequest req(type, dirPath, name);
+    CreateRequest req(type, dirPath, name, targetPath);
     return dir->CreateCreateAction(req);
 }
 
@@ -168,7 +168,8 @@ void FileSystem::run() {
                 action = handleHelp();
             } else if (cmd == "create") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
-                action = handleCreate(args[1], args[2], args[3]);
+                std::string targetPath = (args.size() == 5) ? args[4] : ""; // for symLink
+                action = handleCreate(args[1], args[2], args[3], targetPath);
             } else if (cmd == "delete") {
                 if (args.size() < 3) throw std::runtime_error(Utilities::commandErrorMsg());
                 action = handleDelete(args[1], args[2]);
@@ -180,7 +181,6 @@ void FileSystem::run() {
                 action = handleRead(args[1], args[2]);
             } else if (cmd == "write") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
-
                 std::string content = "";
                 for (size_t i = 3; i < args.size(); ++i) {
                     content += args[i];

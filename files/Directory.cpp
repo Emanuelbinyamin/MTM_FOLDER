@@ -38,7 +38,7 @@ void Directory::removeFile(const std::string &fileName) {
             return;
         }
     }
-    throw std::runtime_error(Utilities::commandErrorMsg());
+    throw std::runtime_error(Utilities::FileNotFoundMsg());
 }
 
 const std::vector<std::unique_ptr<File> > &Directory::getFiles() const {

@@ -4,7 +4,6 @@
 #include "File.h"
 
 #include "HelpAction.h"
-#include "ExitAction.h"
 #include "CreateAction.h"
 #include "DeleteAction.h"
 #include "ReadAction.h"
@@ -172,10 +171,6 @@ std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
 
 std::unique_ptr<Action> FileSystem::handleHistory() {
     return std::make_unique<HistoryAction>();
-}
-
-std::unique_ptr<Action> FileSystem::handleExit() {
-    return std::make_unique<ExitAction>();
 }
 
 // ── Main CLI loop ─────────────────────────────────────────────────────────────

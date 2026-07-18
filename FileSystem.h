@@ -41,8 +41,6 @@ class FileSystem {
 
     std::unique_ptr<Action> handleHistory();
 
-    std::unique_ptr<Action> handleExit();
-
 public:
     ~FileSystem() = default;
 

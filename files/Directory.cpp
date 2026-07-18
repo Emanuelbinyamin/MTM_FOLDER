@@ -20,7 +20,7 @@ std::unique_ptr<Action> Directory::CreateDeleteAction(const BasicRequest &reques
 }
 
 std::unique_ptr<Action> Directory::CreateCreateAction(const CreateRequest &request) const {
-    return std::make_unique<CreateAction>(const_cast<Directory*>(this), request.type, request.name);
+    return std::make_unique<CreateAction>(const_cast<Directory*>(this), request.type, request.name, request.targetPath);
 }
 
 std::unique_ptr<Action> Directory::CreateSearchAction(const ContentRequest &request) const {

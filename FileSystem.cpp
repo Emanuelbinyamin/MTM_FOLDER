@@ -77,7 +77,7 @@ File *FileSystem::getFileByAbsolutePath(const std::string &path) {
     std::vector<std::string> parts = Utilities::split(path);
 
     //iterates down from the root.
-    Directory* current = &root;
+    Directory *current = &root;
 
     for (int i = 0; i < parts.size(); i++) {
         bool found = false;
@@ -103,10 +103,6 @@ File *FileSystem::getFileByAbsolutePath(const std::string &path) {
 }
 
 // ── Command handlers ─────────────────────────────────────────────────────────
-
-// TODO: Each one should validate its
-//       arguments, locate the relevant file/directory, build the matching
-//       request, and return the Action produced by the file's Create*Action.
 
 std::unique_ptr<Action> FileSystem::handleHelp() {
     return std::make_unique<HelpAction>();
@@ -197,16 +193,18 @@ void FileSystem::run() {
                 action = handleHelp();
             } else if (cmd == "create") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
+                if (args[1] == "symlink" && args.size() != 5) throw std::runtime_error(Utilities::commandErrorMsg());
+                if (args[1] != "symlink" && args.size() != 4) throw std::runtime_error(Utilities::commandErrorMsg());
                 std::string targetPath = (args.size() == 5) ? args[4] : ""; // for symLink
                 action = handleCreate(args[1], args[2], args[3], targetPath);
             } else if (cmd == "delete") {
-                if (args.size() < 3) throw std::runtime_error(Utilities::commandErrorMsg());
+                if (args.size() != 3) throw std::runtime_error(Utilities::commandErrorMsg());
                 action = handleDelete(args[1], args[2]);
             } else if (cmd == "list") {
-                if (args.size() < 2) throw std::runtime_error(Utilities::commandErrorMsg());
+                if (args.size() != 2) throw std::runtime_error(Utilities::commandErrorMsg());
                 action = handleList(args[1]);
             } else if (cmd == "read") {
-                if (args.size() < 3) throw std::runtime_error(Utilities::commandErrorMsg());
+                if (args.size() != 3) throw std::runtime_error(Utilities::commandErrorMsg());
                 action = handleRead(args[1], args[2]);
             } else if (cmd == "write") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
@@ -214,7 +212,8 @@ void FileSystem::run() {
                 action = handleWrite(args[1], args[2], content);
             } else if (cmd == "search") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
-                action = handleSearch(args[1], args[2], args[3]);
+                std::string word = Utilities::joinArgs(args.begin() + 3, args.end());
+                action = handleSearch(args[1], args[2], word);
             } else if (cmd == "history") {
                 action = handleHistory();
             } else {

@@ -89,6 +89,8 @@ public:
 
     std::string getName() const { return name; }
 
+    Directory *getParent() const { return parent; }
+
     //only in Directory will be overrided, so all not Directory - gets false.
     virtual bool isDir() const { return false; }
 

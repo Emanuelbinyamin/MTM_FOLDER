@@ -5,10 +5,14 @@ class SymbolicLink : public File {
 private :
     std::string targetPath;
 
-    File* getTarget() const;
+    File *getTarget() const;
+
 public:
-    SymbolicLink(const std::string& name, Directory* parent, const std::string& targetPath);
+    SymbolicLink(const std::string &name, Directory *parent, const std::string &targetPath);
+
     ~SymbolicLink() override = default;
+
+    bool isDir() const override;
 
     std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const override;
 

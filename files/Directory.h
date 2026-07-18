@@ -4,6 +4,7 @@
 #include "DeleteAction.h"
 #include "CreateAction.h"
 #include "SearchAction.h"
+#include "ReadAction.h"
 
 class Directory : public File {
 public:

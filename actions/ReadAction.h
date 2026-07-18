@@ -1,13 +1,13 @@
 #pragma once
 #include "Action.h"
-#include "TextFile.h"
+#include "File.h"
 
 class ReadAction : public Action {
 private:
-    TextFile *targetFile;
+    File *targetFile;
 
 public:
-    explicit ReadAction(TextFile *targetFile);
+    explicit ReadAction(File *targetFile);
 
     ~ReadAction() override = default;
 

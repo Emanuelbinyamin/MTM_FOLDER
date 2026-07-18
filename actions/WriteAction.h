@@ -1,14 +1,14 @@
 #pragma once
 #include "Action.h"
-#include "File.h"
+#include "TextFile.h"
 
 class WriteAction : public Action {
 private:
-    File *targetFile;
+    TextFile *targetFile;
     std::string content;
 
 public:
-    WriteAction(File *targetFile, const std::string &content);
+    WriteAction(TextFile *targetFile, const std::string &content);
 
     ~WriteAction() override = default;
 

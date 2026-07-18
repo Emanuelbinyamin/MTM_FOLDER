@@ -1,6 +1,7 @@
 #include "SymbolicLink.h"
 
 #include "Directory.h"
+#include "TextFile.h"
 
 SymbolicLink::SymbolicLink(const std::string &name, Directory *parent, const std::string &targetPath)
     : File(name, parent), targetPath(targetPath) {
@@ -30,7 +31,11 @@ File *SymbolicLink::getTarget() const {
             if (file->getName() == parts[i]) {
                 found = true;
                 if (i == parts.size() - 1) {
-                    return file.get();
+                    auto* target = dynamic_cast<TextFile*>(file.get());
+                    if (target == nullptr) {
+                        throw std::runtime_error(Utilities::BrokenLinkMsg());
+                    }
+                    return target;
                 }
                 if (file->isDir()) {
                     // now we know it's a dir so static cast is legal

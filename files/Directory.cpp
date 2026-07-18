@@ -4,11 +4,11 @@ Directory::Directory(const std::string &name, Directory *parent) : File(name, pa
 }
 
 std::unique_ptr<Action> Directory::CreateReadAction(const BasicRequest &request) const {
-    throw std::runtime_error(Utilities::commandErrorMsg());
+    return std::make_unique<ReadAction>(const_cast<Directory*>(this));
 }
 
 std::unique_ptr<Action> Directory::CreateWriteAction(const ContentRequest &request) const {
-    throw std::runtime_error(Utilities::commandErrorMsg());
+    throw std::runtime_error(Utilities::TypeErrorMsg());
 }
 
 std::unique_ptr<Action> Directory::CreateListAction(const BasicRequest &request) const {
@@ -34,6 +34,12 @@ void Directory::addFile(std::unique_ptr<File> file) {
 void Directory::removeFile(const std::string &fileName) {
     for (auto it = files.begin(); it != files.end(); ++it) {
         if ((*it)->getName() == fileName) {
+            if ((*it)->isDir()) {
+                Directory* dir = static_cast<Directory *>((*it).get());
+                if (dir->files.size() != 0) {
+                    throw std::runtime_error(Utilities::DirectoryNotEmptyMsg());
+                }
+            }
             files.erase(it);
             return;
         }

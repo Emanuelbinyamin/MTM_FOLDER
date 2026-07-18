@@ -21,11 +21,11 @@ bool TextFile::isDir() const {
 }
 
 std::unique_ptr<Action> TextFile::CreateListAction(const BasicRequest &request) const {
-    throw std::runtime_error(Utilities::commandErrorMsg());
+    throw std::runtime_error(Utilities::TypeErrorMsg());
 }
 
 std::unique_ptr<Action> TextFile::CreateCreateAction(const CreateRequest &request) const {
-    throw std::runtime_error(Utilities::commandErrorMsg());
+    throw std::runtime_error(Utilities::TypeErrorMsg());
 }
 
 std::unique_ptr<Action> TextFile::CreateDeleteAction(const BasicRequest &request) const {

@@ -58,7 +58,6 @@ std::unique_ptr<Action> SymbolicLink::CreateCreateAction(const CreateRequest &re
 
 std::unique_ptr<Action> SymbolicLink::CreateReadAction(const BasicRequest &request) const {
     return getTarget()->CreateReadAction(request);
-
 }
 
 std::unique_ptr<Action> SymbolicLink::CreateWriteAction(const ContentRequest &request) const {

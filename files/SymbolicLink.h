@@ -12,7 +12,9 @@ public:
 
     ~SymbolicLink() override = default;
 
-    bool isDir() const override;
+    bool isDir() const override { return false; }
+
+    bool isSymLink() const override { return true; }
 
     std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const override;
 

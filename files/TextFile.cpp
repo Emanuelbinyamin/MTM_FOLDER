@@ -16,10 +16,6 @@ const std::vector<std::string> &TextFile::ReadContent() const {
     return lines;
 }
 
-bool TextFile::isDir() const {
-    return false;
-}
-
 std::unique_ptr<Action> TextFile::CreateListAction(const BasicRequest &request) const {
     throw std::runtime_error(Utilities::TypeErrorMsg());
 }

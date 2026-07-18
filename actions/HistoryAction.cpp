@@ -3,8 +3,9 @@
 
 void HistoryAction::execute() const {
     const auto &historyVector = FileSystem::getInstance().history;
-
-    for (const auto &action: historyVector) {
-        std::cout << action->getCommandLine() << std::endl;
+    std::vector<std::string> commands;
+    for (const auto &action : historyVector) {
+        commands.push_back(action->getCommandLine());
     }
+    Utilities::printFileContent(commands);
 }

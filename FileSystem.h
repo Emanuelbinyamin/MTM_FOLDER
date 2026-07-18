@@ -49,6 +49,8 @@ public:
     // the root Directory "/" (it has no parent)
     Directory root;
 
+    File* getFileByAbsolutePath(const std::string& path);
+
     // Singleton instance getter
     static FileSystem &getInstance();
 

@@ -30,6 +30,8 @@ public:
 
     bool isDir() const override { return true; }
 
+    bool isSymLink() const override { return false; }
+
     const std::vector<std::unique_ptr<File> > &getFiles() const;
 
 private:

@@ -91,8 +91,9 @@ public:
 
     Directory *getParent() const { return parent; }
 
-    //only in Directory will be overrided, so all not Directory - gets false.
-    virtual bool isDir() const { return false; }
+    virtual bool isDir() const = 0;
+
+    virtual bool isSymLink() const = 0;
 
     // Each concrete File builds the Action appropriate for its own type.
     virtual std::unique_ptr<Action> CreateReadAction(const BasicRequest &request) const = 0;

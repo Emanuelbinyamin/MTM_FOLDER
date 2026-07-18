@@ -1,5 +1,6 @@
 #include "SymbolicLink.h"
 
+#include "FileSystem.h"
 #include "Directory.h"
 #include "TextFile.h"
 
@@ -7,50 +8,18 @@ SymbolicLink::SymbolicLink(const std::string &name, Directory *parent, const std
     : File(name, parent), targetPath(targetPath) {
 }
 
-bool SymbolicLink::isDir() const {
-    return false;
-}
-
 File *SymbolicLink::getTarget() const {
-    Directory* root = parent;
-    while (root != nullptr && root->getParent() != nullptr) {
-        root = root->getParent();
+    File* target = FileSystem::getInstance().getFileByAbsolutePath(targetPath);
+
+    if (target == nullptr) {
+        throw std::runtime_error(Utilities::BrokenLinkMsg());
     }
 
-    if (targetPath == "/" || targetPath.empty()) return root;
-
-    // splits the path string
-    std::vector<std::string> parts = Utilities::split(targetPath);
-
-    //iterates down from the root.
-    Directory *current = root;
-    for (int i = 0; i < parts.size(); i++) {
-        bool found = false;
-
-        for (const auto &file: current->getFiles()) {
-            if (file->getName() == parts[i]) {
-                found = true;
-                if (i == parts.size() - 1) {
-                    auto* target = dynamic_cast<TextFile*>(file.get());
-                    if (target == nullptr) {
-                        throw std::runtime_error(Utilities::BrokenLinkMsg());
-                    }
-                    return target;
-                }
-                if (file->isDir()) {
-                    // now we know it's a dir so static cast is legal
-                    current = static_cast<Directory *>(file.get());;
-                    break;
-                } else {
-                    throw std::runtime_error(Utilities::FileNotFoundMsg());
-                }
-            }
-        }
-        if (!found) {
-            throw std::runtime_error(Utilities::BrokenLinkMsg());
-        }
+    if (target->isDir() || target->isSymLink()) {
+        throw std::runtime_error(Utilities::TypeErrorMsg());
     }
-    return nullptr;
+
+    return target;
 }
 
 std::unique_ptr<Action> SymbolicLink::CreateListAction(const BasicRequest &request) const {
@@ -70,7 +39,7 @@ std::unique_ptr<Action> SymbolicLink::CreateWriteAction(const ContentRequest &re
 }
 
 std::unique_ptr<Action> SymbolicLink::CreateDeleteAction(const BasicRequest &request) const {
-    return getTarget()->CreateDeleteAction(request);
+    return std::make_unique<DeleteAction>(parent, request.fileName);
 }
 
 std::unique_ptr<Action> SymbolicLink::CreateSearchAction(const ContentRequest &request) const {

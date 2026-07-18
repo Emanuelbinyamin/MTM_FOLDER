@@ -58,7 +58,7 @@ Directory *resolveDirectory(Directory *root, const std::string &path) {
                     break;
                 } else {
                     // we found a file with the same name, but he is not a dir
-                    throw std::runtime_error(Utilities::FileNotFoundMsg());
+                    throw std::runtime_error(Utilities::TypeErrorMsg());
                 }
             }
         }
@@ -67,6 +67,40 @@ Directory *resolveDirectory(Directory *root, const std::string &path) {
         }
     }
     return current;
+}
+
+File *FileSystem::getFileByAbsolutePath(const std::string &path) {
+    if (path == "/" || path.empty()) {
+        return &root;
+    }
+
+    // splits the path string
+    std::vector<std::string> parts = Utilities::split(path);
+
+    //iterates down from the root.
+    Directory* current = &root;
+
+    for (int i = 0; i < parts.size(); i++) {
+        bool found = false;
+        for (const auto &file: current->getFiles()) {
+            if (file->getName() == parts[i]) {
+                found = true;
+                if (i == parts.size() - 1) {
+                    return file.get();
+                }
+                if (file->isDir()) {
+                    current = static_cast<Directory *>(file.get());
+                    break;
+                } else {
+                    return nullptr;
+                }
+            }
+        }
+        if (!found) {
+            return nullptr;
+        }
+    }
+    return nullptr;
 }
 
 // ── Command handlers ─────────────────────────────────────────────────────────
@@ -181,13 +215,7 @@ void FileSystem::run() {
                 action = handleRead(args[1], args[2]);
             } else if (cmd == "write") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
-                std::string content = "";
-                for (size_t i = 3; i < args.size(); ++i) {
-                    content += args[i];
-                    if (i < args.size() - 1) {
-                        content += " ";
-                    }
-                }
+                std::string content = Utilities::joinArgs(args.begin() + 3, args.end());
                 action = handleWrite(args[1], args[2], content);
             } else if (cmd == "search") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());

@@ -7,13 +7,14 @@
 #include "Utilities.h"
 #include "File.h"
 
-CreateAction::CreateAction(Directory* targetDir, const std::string& type, const std::string& name, const std::string& targetPath)
+CreateAction::CreateAction(Directory *targetDir, const std::string &type, const std::string &name,
+                           const std::string &targetPath)
     : targetDir(targetDir), type(type), name(name), targetPath(targetPath) {
 }
 
 void CreateAction::execute() const {
     // no doubles
-    for (const auto& file : targetDir->getFiles()) {
+    for (const auto &file: targetDir->getFiles()) {
         if (file->getName() == name) {
             throw std::runtime_error(Utilities::commandErrorMsg());
         }
@@ -26,7 +27,10 @@ void CreateAction::execute() const {
         std::unique_ptr<File> newText = std::make_unique<TextFile>(name, targetDir);
         targetDir->addFile(std::move(newText));
     } else if (type == "symlink") {
-        File* targetFile = FileSystem::getInstance().getFileByAbsolutePath(targetPath);
+        File *targetFile = FileSystem::getInstance().getFileByAbsolutePath(targetPath);
+        if (targetFile == nullptr) {
+            throw std::runtime_error(Utilities::FileNotFoundMsg());
+        }
         if (targetFile != nullptr) {
             if (targetFile->isDir() || targetFile->isSymLink()) {
                 throw std::runtime_error(Utilities::TypeErrorMsg());

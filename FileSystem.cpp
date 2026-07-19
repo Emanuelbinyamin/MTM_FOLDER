@@ -57,7 +57,7 @@ Directory *resolveDirectory(Directory *root, const std::string &path) {
                     break;
                 } else {
                     // we found a file with the same name, but he is not a dir
-                    throw std::runtime_error(Utilities::TypeErrorMsg());
+                    throw std::runtime_error(Utilities::FileNotFoundMsg());
                 }
             }
         }
@@ -110,6 +110,9 @@ std::unique_ptr<Action> FileSystem::handleHelp() {
 
 std::unique_ptr<Action> FileSystem::handleCreate(const std::string &type, const std::string &dirPath,
                                                  const std::string &name, const std::string &targetPath) {
+    if (type != "directory" && type != "textfile" && type != "symlink") {
+        throw std::runtime_error(Utilities::TypeErrorMsg());
+    }
     Directory *dir = resolveDirectory(&root, dirPath);
     CreateRequest req(type, dirPath, name, targetPath);
     return dir->CreateCreateAction(req);
@@ -159,10 +162,18 @@ std::unique_ptr<Action> FileSystem::handleSearch(const std::string &dirPath, con
     throw std::runtime_error(Utilities::FileNotFoundMsg());
 }
 
+// std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
+//     Directory *dir = resolveDirectory(&root, dirPath);
+//     BasicRequest req(dirPath, "");
+//     return dir->CreateListAction(req);
+// }
 std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
-    Directory *dir = resolveDirectory(&root, dirPath);
+    File *target = getFileByAbsolutePath(dirPath);
+    if (!target) {
+        throw std::runtime_error(Utilities::FileNotFoundMsg());
+    }
     BasicRequest req(dirPath, "");
-    return dir->CreateListAction(req);
+    return target->CreateListAction(req);
 }
 
 std::unique_ptr<Action> FileSystem::handleHistory() {
@@ -220,7 +231,7 @@ void FileSystem::run() {
                 throw std::runtime_error(Utilities::commandErrorMsg());
             }
             if (action && cmd != "exit") {
-                action->setCommandLine(line);
+                action->setCommandLine(cmd);
 
                 action->execute();
                 Utilities::printActionExecuted(cmd);

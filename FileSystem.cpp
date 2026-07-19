@@ -79,7 +79,7 @@ File *FileSystem::getFileByAbsolutePath(const std::string &path) {
     //iterates down from the root.
     Directory *current = &root;
 
-    for (int i = 0; i < parts.size(); i++) {
+    for (size_t i = 0; i < parts.size(); i++) {
         bool found = false;
         for (const auto &file: current->getFiles()) {
             if (file->getName() == parts[i]) {

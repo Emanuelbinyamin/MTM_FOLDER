@@ -1,31 +1,15 @@
 #pragma once
-#include "Action.h"
 #include <string>
 #include <memory>
 #include <utility>
 #include <vector>
-#include "Utilities.h"
 
 // Forward declaration to resolve circular dependency.
 // Using #include "Directory.h" here breaks the inheritance tree
 // and causes unique_ptr conversion errors (incomplete type).
 class Directory;
+class Action; // Forward declaration
 
-/*
-Forward declarations of classes used in the request structs and File interface.
-you need to include the actual headers in the .cpp files where you implement the methods.
-feel free to add more forward declarations if you need them or change existing ones.
-*/
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Request structs
-//
-// Each command is described by a "request" that carries the data an Action
-// needs to run. It is YOUR job to decide which fields each request needs
-// (pointers to files, content, parent directory, flags, paths, ...).
-//
-// Tip: think about what information each Create*Action must hand to its Action.
-// ─────────────────────────────────────────────────────────────────────────────
 
 struct BasicRequest {
     // list delete and read

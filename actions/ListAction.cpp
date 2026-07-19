@@ -1,4 +1,6 @@
 #include "ListAction.h"
+#include "Utilities.h"
+#include "File.h"
 
 ListAction::ListAction(Directory *targetDir)
     : targetDir(targetDir) {

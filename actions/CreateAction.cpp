@@ -1,10 +1,11 @@
 #include "CreateAction.h"
-
 #include <utility>
 #include "FileSystem.h"
 #include "TextFile.h"
 #include "Directory.h"
 #include "SymbolicLink.h"
+#include "Utilities.h"
+#include "File.h"
 
 CreateAction::CreateAction(Directory* targetDir, const std::string& type, const std::string& name, const std::string& targetPath)
     : targetDir(targetDir), type(type), name(name), targetPath(targetPath) {

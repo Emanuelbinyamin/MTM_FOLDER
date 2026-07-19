@@ -1,5 +1,7 @@
 #include "HelpAction.h"
 #include <iostream>
+#include "Utilities.h"
+#include "File.h"
 
 const std::string HelpAction::HELP_MSG = "  help                 - Show this help message";
 const std::string HelpAction::EXIT_MSG = "  exit                 - Exit the shell";

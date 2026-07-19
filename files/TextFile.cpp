@@ -1,9 +1,9 @@
 #include "TextFile.h"
-
 #include "ReadAction.h"
 #include "WriteAction.h"
 #include "DeleteAction.h"
 #include "SearchAction.h"
+#include "Utilities.h"
 
 TextFile::TextFile(const std::string &name, Directory *parent) : File(name, parent) {
 }

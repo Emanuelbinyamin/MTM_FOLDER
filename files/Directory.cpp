@@ -1,4 +1,5 @@
 #include "Directory.h"
+#include "Utilities.h"
 
 Directory::Directory(const std::string &name, Directory *parent) : File(name, parent) {
 }

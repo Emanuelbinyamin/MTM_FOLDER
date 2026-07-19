@@ -2,6 +2,7 @@
 #include "Utilities.h"
 #include "Directory.h"
 #include "TextFile.h"
+#include "File.h"
 
 ReadAction::ReadAction(File *targetFile) : targetFile(targetFile) {
 }

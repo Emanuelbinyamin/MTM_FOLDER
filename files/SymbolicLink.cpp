@@ -1,5 +1,5 @@
 #include "SymbolicLink.h"
-
+#include "Utilities.h"
 #include "FileSystem.h"
 #include "Directory.h"
 #include "TextFile.h"

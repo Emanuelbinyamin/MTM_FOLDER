@@ -2,6 +2,8 @@
 #include "Directory.h"
 #include "SymbolicLink.h"
 #include "TextFile.h"
+#include "Utilities.h"
+#include "File.h"
 
 SearchAction::SearchAction(File *targetFile, const std::string &word) : targetFile(targetFile), word(word) {
 }

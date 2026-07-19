@@ -2,10 +2,12 @@
 #include <string>
 #include <vector>
 #include <fstream>
-#include "File.h"
+#include <memory>
 
-class Utilities
-{
+class File; // Forward declaration
+
+
+class Utilities {
 public:
     /**
      * @brief Parses a command line string into individual arguments
@@ -52,7 +54,7 @@ public:
      * @param in An open input stream
      * @return std::vector<std::string> The lines read from the stream
      */
-    static std::vector<std::string> readLinesFromStream(std::ifstream& in);
+    static std::vector<std::string> readLinesFromStream(std::ifstream &in);
 
     /**
      * @brief Writes each line to an output stream (e.g. a host file)
@@ -60,7 +62,7 @@ public:
      * @param out An open output stream
      * @param lines The lines to write, one per line
      */
-    static void writeLinesToStream(std::ofstream& out, const std::vector<std::string>& lines);
+    static void writeLinesToStream(std::ofstream &out, const std::vector<std::string> &lines);
 
     /**
      * @brief Prints the file system command prompt
@@ -94,9 +96,9 @@ public:
      */
     static void printTypeError();
 
-    static void ListFiles(const std::vector<std::shared_ptr<File>>& files);
+    static void ListFiles(const std::vector<std::shared_ptr<File> > &files);
 
-    static void printFileContent(const std::vector<std::string>& content);
+    static void printFileContent(const std::vector<std::string> &content);
 
     /**
      * @brief Joins all strings from [it, end) into a single space-separated string

@@ -1,5 +1,6 @@
 #include "HistoryAction.h"
 #include "FileSystem.h"
+#include "Utilities.h"
 
 void HistoryAction::execute() const {
     const auto &historyVector = FileSystem::getInstance().history;

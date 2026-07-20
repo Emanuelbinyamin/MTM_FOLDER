@@ -47,6 +47,7 @@ public:
     // the root Directory "/" (it has no parent)
     Directory root;
 
+    // the method receives absolute path of a file, and returns the file itself
     File* getFileByAbsolutePath(const std::string& path);
 
     // Singleton instance getter
@@ -57,4 +58,6 @@ public:
     void run(); // interactive shell
 };
 
+// not a method :
+// get : string path, make it into a pointer to the target Directory
 Directory *resolveDirectory(Directory *root, const std::string &path);

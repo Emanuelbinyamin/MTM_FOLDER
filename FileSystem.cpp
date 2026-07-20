@@ -32,8 +32,6 @@ FileSystem &FileSystem::getInstance() {
     return instance;
 }
 
-// not a method :
-// get : string path, make it into a pointer to the target Directory
 Directory *resolveDirectory(Directory *root, const std::string &path) {
     if (path == "/" || path.empty()) {
         return root;
@@ -162,11 +160,6 @@ std::unique_ptr<Action> FileSystem::handleSearch(const std::string &dirPath, con
     throw std::runtime_error(Utilities::FileNotFoundMsg());
 }
 
-// std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
-//     Directory *dir = resolveDirectory(&root, dirPath);
-//     BasicRequest req(dirPath, "");
-//     return dir->CreateListAction(req);
-// }
 std::unique_ptr<Action> FileSystem::handleList(const std::string &dirPath) {
     File *target = getFileByAbsolutePath(dirPath);
     if (!target) {
@@ -218,8 +211,9 @@ void FileSystem::run() {
                 if (args.size() != 3) throw std::runtime_error(Utilities::commandErrorMsg());
                 action = handleRead(args[1], args[2]);
             } else if (cmd == "write") {
-                if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());
-                std::string content = Utilities::joinArgs(args.begin() + 3, args.end());
+                if (args.size() < 3) throw std::runtime_error(Utilities::commandErrorMsg());
+                std::string content = "";
+                if (args.size() > 3) content = Utilities::joinArgs(args.begin() + 3, args.end());
                 action = handleWrite(args[1], args[2], content);
             } else if (cmd == "search") {
                 if (args.size() < 4) throw std::runtime_error(Utilities::commandErrorMsg());

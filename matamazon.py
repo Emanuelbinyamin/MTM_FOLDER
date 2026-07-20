@@ -1,4 +1,13 @@
 # TODO add all imports needed here
+class InvalidIdException(Exception):
+    """Exception raised when a Customer ID is invalid according to specifications."""
+    pass
+
+
+class InvalidPriceException(Exception):
+    """Exception raised If price is invalid (e.g., negative)."""
+    pass
+
 
 class Customer:
     """
@@ -19,8 +28,19 @@ class Customer:
         Exact formatting requirements appear in the assignment PDF.
     """
 
-    # TODO implement this class as instructed
-    pass
+    def __init__(self, id, name, city, address):
+        if not isinstance(id, int) or id < 0:
+            raise InvalidIdException("Customer ID must be a non-negative integer.")
+        self.id = id
+        self.name = name
+        self.city = city
+        self.address = address
+
+    def __str__(self):
+        return f"Customer(id={self.id}, name='{self.name}', city='{self.city}', address='{self.address}')"
+
+    def __repr__(self):
+        return str(self)
 
 
 class Supplier:
@@ -41,8 +61,19 @@ class Supplier:
             Supplier(id=42, name='Yinon Goldshtein', city='Haifa, address='32 David Rose Street')
     """
 
-    # TODO implement this class as instructed
-    pass
+    def __init__(self, id, name, city, address):
+        if not isinstance(id, int) or id < 0:
+            raise InvalidIdException("Supplier ID must be a non-negative integer.")
+        self.id = id
+        self.name = name
+        self.city = city
+        self.address = address
+
+    def __str__(self):
+        return f"Supplier(id={self.id}, name='{self.name}', city='{self.city}', address='{self.address}')"
+
+    def __repr__(self):
+        return str(self)
 
 
 class Product:
@@ -67,8 +98,27 @@ class Product:
             Product(id=101, name='Harry Potter Cushion', price=29.99, supplier_id=42, quantity=555)
     """
 
-    # TODO implement this class as instructed
-    pass
+    def __init__(self, id, name, price, supplier_id, quantity):
+        if not isinstance(id, int) or id < 0:
+            raise InvalidIdException("Product ID must be a non-negative integer.")
+        if not isinstance(supplier_id, int) or supplier_id < 0:
+            raise InvalidIdException("Supplier ID must be a non-negative integer.")
+        if not isinstance(quantity, int) or quantity < 0:
+            raise InvalidIdException("Quantity must be a non-negative integer.")
+        if not isinstance(price, float) or price < 0:
+            raise InvalidPriceException("Price must be a non-negative float.")
+
+        self.id = id
+        self.name = name
+        self.price = price
+        self.supplier_id = supplier_id
+        self.quantity = quantity
+
+    def __str__(self):
+        return f"Product(id={self.id}, name='{self.name}', price={self.price}, supplier_id={self.supplier_id}, quantity={self.quantity})"
+
+    def __repr__(self):
+        return str(self)
 
 
 class Order:
@@ -94,8 +144,29 @@ class Order:
 
     """
 
-    # TODO implement this class as instructed
-    pass
+    def __init__(self, id, customer_id, product_id, quantity, total_price):
+        if not isinstance(id, int) or id < 0:
+            raise InvalidIdException("Order ID must be a non-negative integer.")
+        if not isinstance(customer_id, int) or customer_id < 0:
+            raise InvalidIdException("Customer ID must be a non-negative integer.")
+        if not isinstance(product_id, int) or product_id < 0:
+            raise InvalidIdException("Product ID must be a non-negative integer.")
+        if not isinstance(quantity, int) or quantity < 0:
+            raise InvalidIdException("Quantity must be a non-negative integer.")
+        if not isinstance(total_price, float) or total_price < 0:
+            raise InvalidPriceException("Total Price must be a non-negative float.")
+
+        self.id = id
+        self.customer_id = customer_id
+        self.product_id = product_id
+        self.quantity = quantity
+        self.total_price = total_price
+
+    def __str__(self):
+        return f"Order(id={self.id}, customer_id={self.customer_id}, product_id={self.product_id}, quantity={self.quantity}, total_price={self.total_price})"
+
+    def __repr__(self):
+        return str(self)
 
 
 class MatamazonSystem:

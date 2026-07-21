@@ -1,5 +1,6 @@
 import json
 
+
 class InvalidIdException(Exception):
     """Exception raised when a Customer ID is invalid according to specifications."""
     pass
@@ -192,7 +193,6 @@ class MatamazonSystem:
         - A parameterless constructor is required.
     """
 
-
     def __init__(self):
         self.customers = {}
         self.suppliers = {}
@@ -206,7 +206,6 @@ class MatamazonSystem:
 
         # counter for orders id
         self.next_order_id = 1
-
 
     def register_entity(self, entity, is_customer):
         """
@@ -236,7 +235,6 @@ class MatamazonSystem:
                 self.supplier_products[entity.id] = set()
             else:
                 raise InvalidIdException("Supplier ID already exists in the system.")
-
 
     def add_or_update_product(self, product):
         """
@@ -271,7 +269,6 @@ class MatamazonSystem:
                 "Attempting to update a product but supplier_id differs from the existing product.")
         else:
             self.products[product.id] = product
-
 
     def place_order(self, customer_id, product_id, quantity=1):
         """
@@ -315,7 +312,6 @@ class MatamazonSystem:
         self.customer_orders[customer_id].add(new_order.id)
         self.product_orders[product_id].add(new_order.id)
         return "The order has been accepted in the system"
-
 
     def remove_object(self, _id, class_type):
         """
@@ -368,7 +364,7 @@ class MatamazonSystem:
             self.supplier_products[product.supplier_id].remove(_id)
             del self.products[_id]
 
-        else: # has to be an order
+        else:  # has to be an order
             if _id not in self.orders:
                 raise InvalidIdException("Order ID does not exist in the system.")
             order = self.orders[_id]
@@ -379,7 +375,6 @@ class MatamazonSystem:
             return order.quantity
 
         return None
-
 
     def search_products(self, query, max_price=None):
         """
@@ -401,7 +396,6 @@ class MatamazonSystem:
                 if max_price is None or cur_product.price <= max_price:
                     list_products.append(cur_product)
         return sorted(list_products)
-
 
     def export_system_to_file(self, path):
         """
@@ -426,7 +420,6 @@ class MatamazonSystem:
                 print(cur_supplier, file=f)
             for cur_product in self.products.values():
                 print(cur_product, file=f)
-
 
     def export_orders(self, out_file):
         """
@@ -479,7 +472,30 @@ def load_system_from_file(path):
     Notes:
         - The assignment hints that eval() may be used.
     """
-    # TODO implement this function as instructed
-    pass
-
+    matamazonSystem = MatamazonSystem()
+    lines = []
+    with open(path, "r") as f:
+        lines = f.readlines()
+    for line in lines:
+        try:
+            entity = eval(line)
+        except (SyntaxError, NameError, TypeError):
+            continue
+        if isinstance(entity, (Supplier, Customer)):
+            is_customer = True
+            if isinstance(entity, Supplier):
+                is_customer = False
+            matamazonSystem.register_entity(entity, is_customer)
+        else:  # ignore the line if error or Product - will do in next for loop.
+            pass
+    for line in lines:
+        try:
+            entity = eval(line)
+        except (SyntaxError, NameError, TypeError):
+            continue
+        if isinstance(entity, Product):
+            matamazonSystem.add_or_update_product(entity)
+        else:  # ignore the line if error
+            pass
+    return matamazonSystem
 # TODO all the main part here

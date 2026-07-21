@@ -109,7 +109,7 @@ class Product:
             raise InvalidIdException("Supplier ID must be a non-negative integer.")
         if not isinstance(quantity, int) or quantity < 0:
             raise InvalidIdException("Quantity must be a non-negative integer.")
-        if not isinstance(price, float) or price < 0:
+        if not isinstance(price, (int, float)) or price < 0:
             raise InvalidPriceException("Price must be a non-negative float.")
 
         self.id = id
@@ -160,7 +160,7 @@ class Order:
             raise InvalidIdException("Product ID must be a non-negative integer.")
         if not isinstance(quantity, int) or quantity < 0:
             raise InvalidIdException("Quantity must be a non-negative integer.")
-        if not isinstance(total_price, float) or total_price < 0:
+        if not isinstance(total_price, (int, float)) or total_price < 0:
             raise InvalidPriceException("Total Price must be a non-negative float.")
 
         self.id = id
@@ -500,7 +500,6 @@ def load_system_from_file(path):
         else:  # ignore the line if error
             pass
     return matamazonSystem
-
 
 
 # creating our parser that inherits the argparser, which overrides his error method to adjust to HW error message

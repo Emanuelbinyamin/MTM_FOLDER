@@ -1,4 +1,6 @@
 import json
+import sys
+import argparse
 
 
 class InvalidIdException(Exception):
@@ -498,4 +500,104 @@ def load_system_from_file(path):
         else:  # ignore the line if error
             pass
     return matamazonSystem
-# TODO all the main part here
+
+
+
+# creating our parser that inherits the argparser, which overrides his error method to adjust to HW error message
+class MatamazonParser(argparse.ArgumentParser):
+    def error(self, message):
+        sys.stderr.write("Usage: python3 matamazon.py -l <matamazon_log> -s <matamazon_system> -o <output_file> -os <out_matamazon_system>")
+        sys.exit(1)
+
+
+def main():
+    # using our mataamzon parser
+    parser = MatamazonParser()
+
+    # requiring the log text flag according to the script assignment and adding all other flags as arguments
+    parser.add_argument('-l', required=True)
+    parser.add_argument('-s')
+    parser.add_argument('-o')
+    parser.add_argument('-os')
+
+    # getting the arguments of each flag from the cmd
+    args = parser.parse_args()
+
+    # starting the script implementation
+    try:
+        if args.s is not None:
+            system = load_system_from_file(args.s)
+        else:
+            system = MatamazonSystem()
+
+        with open(args.l, "r") as log_file:
+            for line in log_file:
+                parts = line.split()
+                cmd = parts[0]
+
+                if cmd == "register":
+                    entity = parts[1].strip().lower()
+                    entity_id = int(parts[2])
+                    name = parts[3].replace("_", " ")
+                    city = parts[4].replace("_", " ")
+                    address = parts[5].replace("_", " ")
+
+                    if entity == "supplier":
+                        entity = Supplier(entity_id, name, city, address)
+                        system.register_entity(entity, False)
+                    else:
+                        entity = Customer(entity_id, name, city, address)
+                        system.register_entity(entity, True)
+
+                elif cmd == "add" or cmd == "update":
+                    product_id = int(parts[1])
+                    name = parts[2].replace("_", " ")
+                    price = float(parts[3])
+                    supplier_id = int(parts[4])
+                    quantity = int(parts[5])
+
+                    product = Product(product_id, name, price, supplier_id, quantity)
+                    system.add_or_update_product(product)
+
+                elif cmd == "order":
+                    costumer_id = int(parts[1])
+                    product_id = int(parts[2])
+
+                    if len(parts) == 4:
+                        quantity = int(parts[3])
+                        system.place_order(costumer_id, product_id, quantity)
+                    else:
+                        system.place_order(costumer_id, product_id)
+
+                elif cmd == "remove":
+                    _id = int(parts[2])
+                    class_type = parts[1]
+
+                    system.remove_object(_id, class_type)
+
+                else:  # search
+                    query = parts[1].replace("_", " ")
+
+                    if len(parts) == 3:
+                        max_price = float(parts[2])
+                        result = system.search_products(query, max_price)
+                    else:
+                        result = system.search_products(query)
+                    print(result)
+
+        if args.o is not None:
+            with open(args.o, 'w') as output_file:
+                system.export_orders(output_file)
+        else:
+            system.export_orders(sys.stdout)
+
+        if args.os is not None:
+            system.export_system_to_file(args.os)
+
+    except Exception:
+        print("The matamazon script has encountered an error")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

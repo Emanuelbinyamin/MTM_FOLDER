@@ -351,8 +351,9 @@ class MatamazonSystem:
         elif class_type == "supplier":
             if _id not in self.suppliers:
                 raise InvalidIdException("Supplier ID does not exist in the system.")
-            if len(self.supplier_products[_id]) > 0:
-                raise InvalidIdException("Cannot remove supplier with existing product.")
+            for prod_id in self.supplier_products[_id]:
+                if len(self.product_orders[prod_id]) > 0:
+                    raise InvalidIdException("Cannot remove supplier whose products have existing orders.")
             self.supplier_products.pop(_id, None)
             del self.suppliers[_id]
 
@@ -363,7 +364,8 @@ class MatamazonSystem:
                 raise InvalidIdException("Cannot remove product with existing order.")
             product = self.products[_id]
             self.product_orders.pop(_id, None)
-            self.supplier_products[product.supplier_id].remove(_id)
+            if product.supplier_id in self.supplier_products:
+                self.supplier_products[product.supplier_id].remove(_id)
             del self.products[_id]
 
         else:  # has to be an order
@@ -479,10 +481,7 @@ def load_system_from_file(path):
     with open(path, "r") as f:
         lines = f.readlines()
     for line in lines:
-        try:
-            entity = eval(line)
-        except (SyntaxError, NameError, TypeError):
-            continue
+        entity = eval(line)
         if isinstance(entity, (Supplier, Customer)):
             is_customer = True
             if isinstance(entity, Supplier):
@@ -491,10 +490,7 @@ def load_system_from_file(path):
         else:  # ignore the line if error or Product - will do in next for loop.
             pass
     for line in lines:
-        try:
-            entity = eval(line)
-        except (SyntaxError, NameError, TypeError):
-            continue
+        entity = eval(line)
         if isinstance(entity, Product):
             matamazonSystem.add_or_update_product(entity)
         else:  # ignore the line if error
@@ -505,7 +501,8 @@ def load_system_from_file(path):
 # creating our parser that inherits the argparser, which overrides his error method to adjust to HW error message
 class MatamazonParser(argparse.ArgumentParser):
     def error(self, message):
-        sys.stderr.write("Usage: python3 matamazon.py -l <matamazon_log> -s <matamazon_system> -o <output_file> -os <out_matamazon_system>")
+        sys.stderr.write(
+            "Usage: python3 matamazon.py -l < matamazon_log > -s < matamazon_system > -o <output_file> -os <out_matamazon_system>\n")
         sys.exit(1)
 
 
@@ -595,7 +592,7 @@ def main():
 
     except Exception:
         print("The matamazon script has encountered an error")
-        sys.exit(1)
+        sys.exit(0)
 
 
 if __name__ == "__main__":

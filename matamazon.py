@@ -250,8 +250,20 @@ class MatamazonSystem:
                 - If the supplier_id does not exist in the system.
                 - If attempting to update a product but supplier_id differs from the existing product.
         """
-        # TODO implement this method as instructed
-        pass
+        if not isinstance(product, Product):
+            raise InvalidIdException("The provided entity is not a valid Product instance")
+        if product.supplier_id not in self.suppliers:
+            raise InvalidIdException("Supplier ID does not exist in the system.")
+
+        if product.id not in self.products:
+            self.products[product.id] = product
+            self.supplier_products[product.supplier_id].add(product.id)
+            self.product_orders[product.id] = set()
+        elif self.products[product.id].supplier_id != product.supplier_id:
+            raise InvalidIdException(
+                "Attempting to update a product but supplier_id differs from the existing product.")
+        else:
+            self.products[product.id] = product
 
     def place_order(self, customer_id, product_id, quantity=1):
         """

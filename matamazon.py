@@ -507,7 +507,7 @@ class MatamazonParser(argparse.ArgumentParser):
 
 
 def main():
-    # using our mataamzon parser
+    # using our matamazon parser
     parser = MatamazonParser()
 
     # requiring the log text flag according to the script assignment and adding all other flags as arguments

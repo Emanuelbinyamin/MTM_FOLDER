@@ -1,7 +1,4 @@
-# TODO add all imports needed here
-from idlelib import query
-from itertools import product
-
+import json
 
 class InvalidIdException(Exception):
     """Exception raised when a Customer ID is invalid according to specifications."""
@@ -451,7 +448,15 @@ class MatamazonSystem:
         Notes:
             - The order origin city is the supplier city of the ordered product.
         """
-        
+        city_orders = {}
+        for cur_order in self.orders.values():
+            product = self.products[cur_order.product_id]
+            supplier = self.suppliers[product.supplier_id]
+            city = supplier.city
+            if city not in city_orders:
+                city_orders[city] = []
+            city_orders[city].append(str(cur_order))
+        json.dump(city_orders, out_file)
 
 
 def load_system_from_file(path):

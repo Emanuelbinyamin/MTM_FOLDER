@@ -189,15 +189,18 @@ class MatamazonSystem:
     """
 
     def __init__(self):
-        """
-        Initialize an empty Matamazon system.
+        self.customers = {}
+        self.suppliers = {}
+        self.products = {}
+        self.orders = {}
 
-        Requirements:
-            - Must be parameterless.
-            - Internal collections may be chosen freely (dict/list, etc.).
-        """
-        # TODO implement this method if needed
-        pass
+        # for handling the remove_object:
+        self.customer_orders = {}  # customer_id -> set of order_ids
+        self.product_orders = {}  # product_id -> set of order_ids
+        self.supplier_products = {}  # supplier_id -> set of product_ids
+
+        # counter for orders id
+        self.next_order_id = 1
 
     def register_entity(self, entity, is_customer):
         """
@@ -213,8 +216,20 @@ class MatamazonSystem:
                 - If the entity ID already exists in the system (note: IDs must be unique across
                   customers AND suppliers).
         """
-        # TODO implement this method as instructed
-        pass
+        if not isinstance(entity, Customer) and not isinstance(entity, Supplier):
+            raise InvalidIdException("Entity must be a Customer or Supplier.")
+        if is_customer:
+            if entity.id not in self.customers:
+                self.customers[entity.id] = entity
+                self.customer_orders[entity.id] = set()
+            else:
+                raise InvalidIdException("Customer ID already exists in the system.")
+        else:
+            if entity.id not in self.suppliers:
+                self.suppliers[entity.id] = entity
+                self.supplier_products[entity.id] = set()
+            else:
+                raise InvalidIdException("Supplier ID already exists in the system.")
 
     def add_or_update_product(self, product):
         """

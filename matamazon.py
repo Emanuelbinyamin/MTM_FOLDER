@@ -292,8 +292,21 @@ class MatamazonSystem:
         Notes:
             - The specification assumes quantity is an integer.
         """
-        # TODO implement this method as instructed
-        pass
+        if customer_id not in self.customers:
+            raise InvalidIdException("Customer ID does not exist in the system.")
+        if product_id not in self.products:
+            return "The product does not exist in the system"
+        if quantity > self.products[product_id].quantity:
+            return "The quantity requested for this product is greater than the quantity in stock"
+
+        new_order = Order(self.next_order_id, customer_id, product_id, quantity,
+                          quantity * self.products[product_id].price)
+        self.next_order_id += 1
+        self.orders[new_order.id] = new_order
+        self.customer_orders[customer_id].add(new_order.id)
+        self.product_orders[product_id].add(new_order.id)
+        self.products[product_id].quantity -= quantity
+        return "The order has been accepted in the system"
 
     def remove_object(self, _id, class_type):
         """

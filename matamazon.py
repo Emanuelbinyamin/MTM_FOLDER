@@ -421,7 +421,14 @@ class MatamazonSystem:
         Raises:
             OSError (or any file-open exception): Must be propagated to the caller.
         """
-
+        # if open fails then the error will be propagated to the caller
+        with open(path, "w") as f:
+            for cur_customer in self.customers.values():
+                print(cur_customer, file=f)
+            for cur_supplier in self.suppliers.values():
+                print(cur_supplier, file=f)
+            for cur_product in self.products.values():
+                print(cur_product, file=f)
 
 
     def export_orders(self, out_file):
@@ -444,8 +451,7 @@ class MatamazonSystem:
         Notes:
             - The order origin city is the supplier city of the ordered product.
         """
-        # TODO implement this method as instructed
-        pass
+        
 
 
 def load_system_from_file(path):

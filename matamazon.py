@@ -1,4 +1,8 @@
 # TODO add all imports needed here
+from idlelib import query
+from itertools import product
+
+
 class InvalidIdException(Exception):
     """Exception raised when a Customer ID is invalid according to specifications."""
     pass
@@ -113,6 +117,9 @@ class Product:
         self.price = price
         self.supplier_id = supplier_id
         self.quantity = quantity
+
+    def __lt__(self, other):
+        return self.price < other.price
 
     def __str__(self):
         return f"Product(id={self.id}, name='{self.name}', price={self.price}, supplier_id={self.supplier_id}, quantity={self.quantity})"
@@ -391,7 +398,12 @@ class MatamazonSystem:
                 - Sorted by ascending price.
                 - If no matching products exist, return an empty list.
         """
-
+        list_products = []
+        for cur_product in self.products.values():
+            if query in cur_product.name and cur_product.quantity != 0:
+                if max_price is None or cur_product.price <= max_price:
+                    list_products.append(cur_product)
+        return sorted(list_products)
 
 
     def export_system_to_file(self, path):
@@ -409,8 +421,8 @@ class MatamazonSystem:
         Raises:
             OSError (or any file-open exception): Must be propagated to the caller.
         """
-        # TODO implement this method as instructed
-        pass
+
+
 
     def export_orders(self, out_file):
         """

@@ -188,6 +188,7 @@ class MatamazonSystem:
         - A parameterless constructor is required.
     """
 
+
     def __init__(self):
         self.customers = {}
         self.suppliers = {}
@@ -201,6 +202,7 @@ class MatamazonSystem:
 
         # counter for orders id
         self.next_order_id = 1
+
 
     def register_entity(self, entity, is_customer):
         """
@@ -230,6 +232,7 @@ class MatamazonSystem:
                 self.supplier_products[entity.id] = set()
             else:
                 raise InvalidIdException("Supplier ID already exists in the system.")
+
 
     def add_or_update_product(self, product):
         """
@@ -265,6 +268,7 @@ class MatamazonSystem:
         else:
             self.products[product.id] = product
 
+
     def place_order(self, customer_id, product_id, quantity=1):
         """
         Place an order for a product by a customer.
@@ -299,14 +303,15 @@ class MatamazonSystem:
         if quantity > self.products[product_id].quantity:
             return "The quantity requested for this product is greater than the quantity in stock"
 
+        self.products[product_id].quantity -= quantity
         new_order = Order(self.next_order_id, customer_id, product_id, quantity,
                           quantity * self.products[product_id].price)
         self.next_order_id += 1
         self.orders[new_order.id] = new_order
         self.customer_orders[customer_id].add(new_order.id)
         self.product_orders[product_id].add(new_order.id)
-        self.products[product_id].quantity -= quantity
         return "The order has been accepted in the system"
+
 
     def remove_object(self, _id, class_type):
         """
@@ -329,8 +334,48 @@ class MatamazonSystem:
                   in the system (i.e., orders that were not removed).
                 - Additional InvalidIdException conditions as required by specification.
         """
-        # TODO implement this method as instructed
-        pass
+        if not isinstance(_id, int) or _id < 0:
+            raise InvalidIdException("ID must be a non-negative integer.")
+        class_type = class_type.lower().strip()
+
+        if class_type == "customer":
+            if _id not in self.customers:
+                raise InvalidIdException("Customer ID does not exist in the system.")
+            if len(self.customer_orders[_id]) > 0:
+                raise InvalidIdException("Cannot remove customer with existing order.")
+            self.customer_orders.pop(_id, None)
+            del self.customers[_id]
+
+        elif class_type == "supplier":
+            if _id not in self.suppliers:
+                raise InvalidIdException("Supplier ID does not exist in the system.")
+            if len(self.supplier_products[_id]) > 0:
+                raise InvalidIdException("Cannot remove supplier with existing product.")
+            self.supplier_products.pop(_id, None)
+            del self.suppliers[_id]
+
+        elif class_type == "product":
+            if _id not in self.products:
+                raise InvalidIdException("Product ID does not exist in the system.")
+            if len(self.product_orders[_id]) > 0:
+                raise InvalidIdException("Cannot remove product with existing order.")
+            product = self.products[_id]
+            self.product_orders.pop(_id, None)
+            self.supplier_products[product.supplier_id].remove(_id)
+            del self.products[_id]
+
+        else: # has to be an order
+            if _id not in self.orders:
+                raise InvalidIdException("Order ID does not exist in the system.")
+            order = self.orders[_id]
+            self.products[order.product_id].quantity += order.quantity
+            self.product_orders[order.product_id].remove(_id)
+            self.customer_orders[order.customer_id].remove(_id)
+            del self.orders[_id]
+            return order.quantity
+
+        return None
+
 
     def search_products(self, query, max_price=None):
         """
@@ -346,8 +391,8 @@ class MatamazonSystem:
                 - Sorted by ascending price.
                 - If no matching products exist, return an empty list.
         """
-        # TODO implement this method as instructed
-        pass
+
+
 
     def export_system_to_file(self, path):
         """

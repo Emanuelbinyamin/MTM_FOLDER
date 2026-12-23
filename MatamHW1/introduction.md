@@ -1,0 +1,30 @@
+introduction.md# Git Introduction!
+
+Hello Matam Students!!
+This is the git introduction part, you'll need to adjust this file and push it to a git repository of yours!
+To make things a bit more fun, each TA added a link to song/video we would like you to hear/watch, and we would like to hear which song/video you liked the most!
+
+## Staff Playlist!
+
+1. [Kareem](https://www.youtube.com/watch?v=tcn0NSq8ApA)
+2. [Regev](https://youtu.be/kXYiU_JCYtU?si=ZoezJODtRojb4qpc)
+3. [Daniel](https://www.youtube.com/watch?v=czb_CZfWko8&list=RDczb_CZfWko8&start_radio=1)
+4. [Mohammad](https://youtu.be/58TBZnvyGwQ?si=z5xr66NVBJAbJSPN)
+5. [Leil](https://youtu.be/cZgUiR31m-Y?si=MHTNZfivkKLBINEK)
+6. [Noam](https://youtu.be/CoOibAstPJ4?si=JZz6Id0HTM_NjD_J)
+
+## Your Part!
+
+Tell us a bit about yourselves! 
+
+	- First student's name: emanuel binyamin
+	- Favorite singer: Fall Out Boy
+	- Favorite song: Centuries
+	- Desirable grade in Matam: 100
+	- which TA's song you liked the most: Numb Linkin Park
+
+	- Second student's name: Ori Tamsis
+	- Favorite singer: A$AP Rocky
+	- Favorite song: https://www.youtube.com/watch?v=Wm8SicWsKMI (For Kareem)
+	- Desirable grade in Matam: 100
+	- which TA's song you liked the most: Regev - Numb - Linkin Park

@@ -1,0 +1,366 @@
+* commit 72b2aa634fa05bf61f6d6a35d1fb86103586d7b2
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Sun Jul 19 11:50:19 2026 +0300
+| 
+|     fixing bugs
+| 
+|  FileSystem.cpp           | 19 +++++++++++++++----
+|  actions/CreateAction.cpp | 10 +++++++---
+|  2 files changed, 22 insertions(+), 7 deletions(-)
+| 
+* commit a03cb6308818645b8e342af536cbbe1ec52345d6
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Sun Jul 19 11:24:58 2026 +0300
+| 
+|     fixing compilation errors
+| 
+|  .gitignore                |  3 +-
+|  FileSystem.cpp            |  2 +-
+|  Utilities.cpp             | 69 ++++++++++++++++-----------------------------
+|  Utilities.h               | 16 ++++++-----
+|  actions/CreateAction.cpp  |  3 +-
+|  actions/DeleteAction.cpp  |  1 +
+|  actions/HelpAction.cpp    |  2 ++
+|  actions/HistoryAction.cpp |  1 +
+|  actions/ListAction.cpp    |  2 ++
+|  actions/ReadAction.cpp    |  1 +
+|  actions/SearchAction.cpp  |  2 ++
+|  actions/WriteAction.cpp   |  1 +
+|  files/Directory.cpp       |  1 +
+|  files/File.h              | 18 +-----------
+|  files/SymbolicLink.cpp    |  2 +-
+|  files/TextFile.cpp        |  2 +-
+|  16 files changed, 52 insertions(+), 74 deletions(-)
+| 
+* commit a5daf30a5e7a5e8b16e81396f1d5a9f9465d0278
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Sat Jul 18 20:01:22 2026 +0300
+| 
+|     fixing FileSystem cpp, uploading dry.pdf
+| 
+|  FileSystem.cpp |  17 ++++++++---------
+|  dry.pdf        | Bin 0 -> 159414 bytes
+|  2 files changed, 8 insertions(+), 9 deletions(-)
+| 
+* commit 851bda72f06c04899c4e988423347e9698486a82
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 19:11:37 2026 +0300
+| 
+|     remove exit actions
+| 
+|  FileSystem.cpp         |  5 -----
+|  FileSystem.h           |  2 --
+|  actions/ExitAction.cpp |  1 -
+|  actions/ExitAction.h   | 11 -----------
+|  4 files changed, 19 deletions(-)
+| 
+* commit b804114bdc4a4265ad6f938dc6fcb0d6beb145a2
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 18:51:59 2026 +0300
+| 
+|     implement SearchAction, fix shared_ptr problem, fix symLink create and delete and some helper func
+| 
+|  FileSystem.cpp            | 44 +++++++++++++++++++++++++++++-------
+|  FileSystem.h              |  2 ++
+|  actions/CreateAction.cpp  | 18 +++++++++++++--
+|  actions/HistoryAction.cpp |  7 +++---
+|  actions/ListAction.cpp    |  5 ++++-
+|  actions/ReadAction.cpp    |  8 +++++--
+|  actions/SearchAction.cpp  | 55 ++++++++++++++++++++++++++++++++++++++++++++-
+|  files/Directory.h         |  2 ++
+|  files/File.h              |  5 +++--
+|  files/SymbolicLink.cpp    | 51 +++++++++--------------------------------
+|  files/SymbolicLink.h      |  4 +++-
+|  files/TextFile.cpp        |  4 ----
+|  files/TextFile.h          |  4 +++-
+|  13 files changed, 143 insertions(+), 66 deletions(-)
+| 
+* commit 5b73420c754eadf286d0ebe7b5e4d888b233cac0
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 15:56:47 2026 +0300
+| 
+|     implement WriteAction.cpp, fix delete dir bug, allow read dir, fix error type throws
+| 
+|  actions/ReadAction.cpp  | 16 +++++++++++++---
+|  actions/ReadAction.h    |  6 +++---
+|  actions/WriteAction.cpp |  9 ++++++++-
+|  actions/WriteAction.h   |  6 +++---
+|  files/Directory.cpp     | 10 ++++++++--
+|  files/Directory.h       |  1 +
+|  files/SymbolicLink.cpp  |  7 ++++++-
+|  files/TextFile.cpp      |  4 ++--
+|  8 files changed, 44 insertions(+), 15 deletions(-)
+| 
+* commit a2e28994d738dd334214201072f447d4a0e04c78
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 15:14:51 2026 +0300
+| 
+|     implement ReadAction.cpp
+| 
+|  actions/ReadAction.cpp | 11 ++++++++++-
+|  actions/ReadAction.h   |  6 +++---
+|  files/SymbolicLink.cpp |  1 -
+|  3 files changed, 13 insertions(+), 5 deletions(-)
+| 
+* commit 0eb1676ba4e6ab4fffc89b513fefd4c4f64f0933
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 14:50:17 2026 +0300
+| 
+|     implement symlink.cpp
+| 
+|  files/File.h           |  2 ++
+|  files/SymbolicLink.cpp | 72 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  files/SymbolicLink.h   |  8 ++++--
+|  3 files changed, 80 insertions(+), 2 deletions(-)
+| 
+* commit 8607d5c17543f4f30d0fd0c4b43be76318aa1bb8
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 14:06:37 2026 +0300
+| 
+|     fix symLink create handling
+| 
+|  actions/CreateAction.cpp | 11 +++++++++--
+|  actions/CreateAction.h   |  3 ++-
+|  files/Directory.cpp      |  2 +-
+|  3 files changed, 12 insertions(+), 4 deletions(-)
+| 
+* commit 9990e7a5e7bcdfafc6871de4e93baa7ad88376a7
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Sat Jul 18 13:56:37 2026 +0300
+| 
+|     implement textfile.cpp, fixing bug in filesystem.cpp and change one error in directory.cpp
+| 
+|  FileSystem.cpp      | 12 ++++++------
+|  FileSystem.h        |  2 +-
+|  files/Directory.cpp |  2 +-
+|  files/TextFile.cpp  | 39 ++++++++++++++++++++++++++++++++++++---
+|  files/TextFile.h    |  2 ++
+|  5 files changed, 46 insertions(+), 11 deletions(-)
+| 
+* commit 43c4472bbd014a7591b9e875283c42fa2e6c8542
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 17 23:41:12 2026 +0300
+| 
+|     implementing FileSystem cpp
+| 
+|  FileSystem.cpp    | 79 ++++++++++++++++++++++++++++++++++++++++++++++++-----
+|  FileSystem.h      |  4 ++-
+|  files/Directory.h |  2 ++
+|  files/File.h      |  3 ++
+|  4 files changed, 80 insertions(+), 8 deletions(-)
+| 
+* commit db775bf6275a9114149d0fc6c7f2d7638597bc71
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 17 22:48:56 2026 +0300
+| 
+|     implementing Directory cpp
+| 
+|  files/Directory.cpp | 16 ++++++++++++++++
+|  files/Directory.h   |  4 ++++
+|  2 files changed, 20 insertions(+)
+| 
+* commit 63198786f16b4ae6adb3ba227b952a2d7e09bed1
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 17 22:40:03 2026 +0300
+| 
+|     implementing ListAction cpp
+| 
+|  actions/ListAction.cpp | 14 +++++++++++++-
+|  files/Directory.cpp    |  4 ++++
+|  files/Directory.h      |  2 ++
+|  files/File.h           |  2 +-
+|  4 files changed, 20 insertions(+), 2 deletions(-)
+| 
+* commit f22a2f1e7722cf694798fba7496415faab804db3
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 17 22:29:34 2026 +0300
+| 
+|     implementing DeleteAction, CreateAction, some of Directory cpp
+| 
+|  actions/CreateAction.cpp | 19 ++++++++++++++++++-
+|  actions/DeleteAction.cpp | 11 ++++++++++-
+|  files/Directory.cpp      | 18 +++++++++++++++---
+|  files/Directory.h        |  6 +++++-
+|  files/File.h             | 10 ++++++++--
+|  5 files changed, 56 insertions(+), 8 deletions(-)
+| 
+* commit bb02180e2a3f513d48fdd686adc491b53c6db451
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 17 19:07:43 2026 +0300
+| 
+|     implementing historyAction class
+| 
+|  FileSystem.cpp            |  3 ++-
+|  actions/Action.h          | 10 ++++++++--
+|  actions/HistoryAction.cpp | 11 ++++++++++-
+|  3 files changed, 20 insertions(+), 4 deletions(-)
+| 
+* commit 8fc0120f5b68005ce24e10630a8977bc7a71cb58
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Fri Jul 17 17:59:10 2026 +0300
+| 
+|     add file protected constructor
+| 
+|  files/File.h | 1 +
+|  1 file changed, 1 insertion(+)
+| 
+* commit 8514f25f2bec7d07023d817acc409f048659cf63
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Thu Jul 16 19:45:26 2026 +0300
+| 
+|     finishing headers
+| 
+|  actions/CreateAction.h  |  7 +++----
+|  actions/DeleteAction.h  |  8 +++++---
+|  actions/ExitAction.h    |  8 ++++----
+|  actions/HelpAction.h    |  5 ++---
+|  actions/HistoryAction.h |  2 --
+|  actions/ListAction.h    |  5 +++--
+|  actions/ReadAction.h    |  6 +++---
+|  actions/SearchAction.h  |  6 +++---
+|  actions/WriteAction.h   |  6 +++---
+|  files/Directory.cpp     | 10 +++++++++-
+|  files/Directory.h       | 12 ++++++++++--
+|  files/File.h            | 46 +++++++++++++++++++++++++++++-----------------
+|  files/SymbolicLink.cpp  |  3 ++-
+|  files/SymbolicLink.h    | 19 +++++++++++++++++--
+|  files/TextFile.cpp      |  7 +++++++
+|  files/TextFile.h        | 14 +++++++++++---
+|  16 files changed, 111 insertions(+), 53 deletions(-)
+| 
+* commit e3ea8a14ef2fba3f23047b4f35548b90ae101445
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Thu Jul 16 18:35:18 2026 +0300
+| 
+|     starting to build action's child classes
+| 
+|  actions/CreateAction.h  | 14 ++++++++++++--
+|  actions/DeleteAction.h  |  8 ++++++++
+|  actions/ExitAction.h    |  5 +++++
+|  actions/HistoryAction.h |  9 ++++++++-
+|  actions/ListAction.h    | 10 +++++++++-
+|  actions/ReadAction.h    | 11 ++++++++++-
+|  actions/SearchAction.h  | 12 +++++++++++-
+|  actions/WriteAction.h   | 12 ++++++++++--
+|  8 files changed, 73 insertions(+), 8 deletions(-)
+| 
+* commit c70ca9071d8bc2434048ed5b3a6ee41a96747ee0
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Thu Jul 16 17:35:49 2026 +0300
+| 
+|     implemnting some of FileSystem and fixing fields in the Files's childs
+| 
+|  FileSystem.cpp      | 138 +++++++++++++++++++++++++++++++++++---------------
+|  FileSystem.h        |  37 ++++++++++----
+|  files/Directory.cpp |   7 ++-
+|  files/Directory.h   |  12 +++--
+|  4 files changed, 136 insertions(+), 58 deletions(-)
+| 
+* commit eb3e3d9dd905714c004645c1e7aafa572206234c
+| Author: OriTechnion <ori.tamsis@campus.techion.ac.il>
+| Date:   Tue Jul 14 20:16:47 2026 +0300
+| 
+|     finish file request logic
+| 
+|  FileSystem.cpp        |  1 -
+|  actions/WriteAction.h |  2 ++
+|  files/Directory.h     |  4 ++--
+|  files/File.h          | 46 +++++++++++++++++++++++++++++++++++-----------
+|  files/SymbolicLink.h  |  3 +++
+|  files/TextFile.cpp    |  6 +++++-
+|  files/TextFile.h      | 10 +++-------
+|  7 files changed, 50 insertions(+), 22 deletions(-)
+| 
+* commit b36f5dd1567f55cd6435a75ff75adb5c0b0bdf20
+| Author: OriTechnion <ori.tamsis@campus.techion.ac.il>
+| Date:   Tue Jul 14 18:22:59 2026 +0300
+| 
+|     fix classes structure (add inheritence) and preparing all file types
+| 
+|  actions/DeleteAction.h  | 5 +++++
+|  actions/ExitAction.h    | 6 ++++--
+|  actions/HistoryAction.h | 4 +++-
+|  actions/ListAction.h    | 7 ++++++-
+|  actions/ReadAction.h    | 6 ++++--
+|  actions/SearchAction.h  | 6 ++++--
+|  actions/WriteAction.h   | 6 +++---
+|  files/SymbolicLink.cpp  | 1 +
+|  files/SymbolicLink.h    | 6 ++++++
+|  files/TextFile.cpp      | 1 +
+|  10 files changed, 37 insertions(+), 11 deletions(-)
+| 
+* commit 4c00e360d29f8e8d4fe9a61b6123afae4188a2dc
+| Author: OriTechnion <ori.tamsis@campus.techion.ac.il>
+| Date:   Tue Jul 14 18:17:04 2026 +0300
+| 
+|     preparing all actions classes and directory class
+| 
+|  .gitignore                |  3 +++
+|  FileSystem.cpp            |  8 ++++++++
+|  FileSystem.h              |  1 +
+|  actions/CreateAction.cpp  |  1 +
+|  actions/CreateAction.h    |  6 ++++++
+|  actions/DeleteAction.cpp  |  1 +
+|  actions/DeleteAction.h    |  1 +
+|  actions/ExitAction.cpp    |  1 +
+|  actions/ExitAction.h      |  4 ++++
+|  actions/HistoryAction.cpp |  1 +
+|  actions/HistoryAction.h   |  4 ++++
+|  actions/ListAction.cpp    |  1 +
+|  actions/ListAction.h      |  1 +
+|  actions/ReadAction.cpp    |  1 +
+|  actions/ReadAction.h      |  4 ++++
+|  actions/SearchAction.cpp  |  1 +
+|  actions/SearchAction.h    |  4 ++++
+|  actions/WriteAction.cpp   |  1 +
+|  actions/WriteAction.h     |  6 ++++++
+|  files/Directory.cpp       |  1 +
+|  files/Directory.h         | 14 ++++++++++++++
+|  files/TextFile.h          | 21 +++++++++++++--------
+|  22 files changed, 78 insertions(+), 8 deletions(-)
+| 
+* commit 570b30bac47f994157b1721580478cfabe4a94ee
+| Author: kareemabogazala <109505740+kareemabogazala@users.noreply.github.com>
+| Date:   Thu Jul 2 17:59:55 2026 +0300
+| 
+|     Initial commit
+| 
+|  files/File.h | 1 -
+|  1 file changed, 1 deletion(-)
+| 
+* commit ab7715fb77eba074db6643d75fe2f7f14695e9c6
+| Author: kareemabogazala <109505740+kareemabogazala@users.noreply.github.com>
+| Date:   Thu Jul 2 17:58:14 2026 +0300
+| 
+|     Initial commit
+| 
+|  README.md                |  7 +++++++
+|  tests/expected/expected1 | 11 +++++++++++
+|  tests/expected/expected2 |  8 ++++++++
+|  tests/expected/expected3 | 11 +++++++++++
+|  tests/expected/expected4 | 12 ++++++++++++
+|  tests/expected/expected5 | 22 ++++++++++++++++++++++
+|  tests/input/test_input1  |  5 +++++
+|  tests/input/test_input2  |  4 ++++
+|  tests/input/test_input3  |  5 +++++
+|  tests/input/test_input4  |  6 ++++++
+|  tests/input/test_input5  |  9 +++++++++
+|  11 files changed, 100 insertions(+)
+| 
+* commit 520fcf0b7affc1409b479a12428b814ab62a1de2
+  Author: kareemabogazala <109505740+kareemabogazala@users.noreply.github.com>
+  Date:   Thu Jul 2 17:57:07 2026 +0300
+  
+      Initial commit
+  
+   FileSystem.cpp         |  87 +++++++++++++++++++++++++++++++++
+   FileSystem.h           |  40 +++++++++++++++
+   Utilities.cpp          | 125 +++++++++++++++++++++++++++++++++++++++++++++++
+   Utilities.h            | 110 +++++++++++++++++++++++++++++++++++++++++
+   actions/Action.h       |  13 +++++
+   actions/HelpAction.cpp |  34 +++++++++++++
+   actions/HelpAction.h   |  22 +++++++++
+   files/File.h           |  62 +++++++++++++++++++++++
+   files/TextFile.h       |  35 +++++++++++++
+   main.cpp               |  12 +++++
+   10 files changed, 540 insertions(+)

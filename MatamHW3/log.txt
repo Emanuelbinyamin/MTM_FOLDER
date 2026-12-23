@@ -1,0 +1,115 @@
+* commit 1855026e2919cbe9ae948d2de9665ae4d8c98446
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Fri Jul 3 21:30:42 2026 +0300
+| 
+|     add dry.pdf
+| 
+|  dry.pdf | Bin 0 -> 219394 bytes
+|  1 file changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit 5e236edc6fe3e812873db060e9e537d10334f64c
+| Author: OriTechnion <ori.tamsis@campus.technion.ac.il>
+| Date:   Fri Jul 3 19:21:34 2026 +0300
+| 
+|     error handling
+| 
+|  TaskManager.cpp | 23 ++++++++++++++---------
+|  1 file changed, 14 insertions(+), 9 deletions(-)
+| 
+* commit 6f3826207d85d450dcb9e4a666dad82f4a8cd829
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 3 18:44:33 2026 +0300
+| 
+|     implement TaskManger
+| 
+|  TaskManager.cpp | 92 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+|  TaskManager.h   |  7 +++--
+|  2 files changed, 95 insertions(+), 4 deletions(-)
+| 
+* commit b8dc6a12cc93c89df41f155cc85473c21adacfbf
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Fri Jul 3 16:20:53 2026 +0300
+| 
+|     error handling in sortedlist.h
+| 
+|  SortedList.h | 48 +++++++++++++++++++++++++++---------------------
+|  main.cpp     | 26 +++++++++++++-------------
+|  2 files changed, 40 insertions(+), 34 deletions(-)
+| 
+* commit 35ff892b637a3681ab3834be54674047890e7621
+| Author: OriTechnion <ori.tamsis@campus.techion.ac.il>
+| Date:   Wed Jul 1 17:45:00 2026 +0300
+| 
+|     finish sortedlist operations and constiterator
+| 
+|  SortedList.h    | 62 +++++++++++++++++++++++++++++++++++++++++--------------
+|  TaskManager.cpp |  1 +
+|  2 files changed, 47 insertions(+), 16 deletions(-)
+| 
+* commit b0abddf9a7cf2a812c0dd9c9abfe5d543b3058cb
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Tue Jun 30 23:12:15 2026 +0300
+| 
+|     preper iterator functions
+| 
+|  SortedList.h | 45 ++++++++++++++++++++++++++++++++++-----------
+|  1 file changed, 34 insertions(+), 11 deletions(-)
+| 
+* commit f7acc6c96203a6b3b1587ae7c0bc1e5a185a113a
+| Author: OriTechnion <ori.tamsis@campus.techion.ac.il>
+| Date:   Tue Jun 30 22:38:20 2026 +0300
+| 
+|     add remove and insert functions to sorted list
+| 
+|  SortedList.h | 48 ++++++++++++++++++++++++++++++++++++++++++++++--
+|  1 file changed, 46 insertions(+), 2 deletions(-)
+| 
+* commit 83fdb8738d96cac7d4ca85e819c23fe55dd7f53f
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Tue Jun 30 12:53:49 2026 +0300
+| 
+|     clean code
+| 
+|  SortedList.h | 21 ++++++++++++++++++---
+|  1 file changed, 18 insertions(+), 3 deletions(-)
+| 
+* commit 94c155da269dc60a31592a102cda6ad3ab94b685
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Tue Jun 30 00:17:42 2026 +0300
+| 
+|     add begin & end methods, and in ConstIterato add c'tors, d'tor, copy c'tor, operator=
+| 
+|  SortedList.h | 58 ++++++++++++++++++++++++++++++++++++++--------------------
+|  1 file changed, 38 insertions(+), 20 deletions(-)
+| 
+* commit 3e51c69b9a283407a9cb188537913f7fa0e4a7b7
+| Author: Emanuel Binyamin <eb1280345@gmail.com>
+| Date:   Tue Jun 23 23:08:39 2026 +0300
+| 
+|     implemet c'tor copy c'tor, operator=, d'tor
+| 
+|  .gitignore   |   3 ++
+|  SortedList.h | 115 +++++++++++++++++++++++++++++++++++++++++++--------------
+|  2 files changed, 91 insertions(+), 27 deletions(-)
+| 
+* commit 64a99b755d6be0fffeb75022ff66192247347656
+  Author: kareemabogazala <109505740+kareemabogazala@users.noreply.github.com>
+  Date:   Fri Jun 19 08:39:15 2026 +0300
+  
+      Initial commit
+  
+   Person.cpp           |  51 +++++
+   Person.h             |  79 ++++++++
+   README.md            |   6 +
+   SortedList.h         |  57 ++++++
+   Task.cpp             |  86 ++++++++
+   Task.h               | 115 +++++++++++
+   TaskManager.h        |  75 +++++++
+   main.cpp             | 531 +++++++++++++++++++++++++++++++++++++++++++++++++
+   tests/test1.expected |   3 +
+   tests/test2.expected |   3 +
+   tests/test3.expected |  30 +++
+   tests/test4.expected |   3 +
+   tests/test5.expected |   3 +
+   tests/test6.expected |  15 ++
+   14 files changed, 1057 insertions(+)
